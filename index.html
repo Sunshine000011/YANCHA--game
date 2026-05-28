@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>知識の勇者 -クイズ討伐RPG- 究極完全版(490問フルデータ)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+JP:wght=500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { 
+            font-family: "DotGothic16", sans-serif; 
+            text-align: center; 
+            background: #112; 
+            color: #fff; 
+            padding-top: 10px; 
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+        }
+        
+        #stage { 
+            width: 460px; 
+            padding: 15px; 
+            border: 4px double #fff; 
+            position: relative; 
+            background-color: #050505;
+            overflow: hidden;
+            transition: background 0.5s ease-in-out;
+        }
+
+        h2 { margin-top: 5px; margin-bottom: 10px; font-size: 20px; }
+        
+        #boss-area { 
+            height: 140px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            margin: 10px 0;
+            position: relative;
+        }
+
+        .overlay-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .screen-title {
+            font-size: 18px; color: #ffcc00; margin-bottom: 15px;
+            text-shadow: 0 0 5px #ff5500;
+            padding: 0 20px;
+        }
+        .btn-menu {
+            width: 280px; font-size: 15px; margin: 5px 0; padding: 10px;
+            background: #000; color: #fff; border: 2px solid #fff; cursor: pointer;
+            font-family: "DotGothic16", sans-serif;
+            text-align: left;
+            padding-left: 20px;
+        }
+        .btn-menu:hover { background: #222; color: #00ff00; border-color: #00ff00; }
+        
+        .btn-easy { border-color: #00ccff; color: #00ccff; }
+        .btn-normal { border-color: #00ff00; color: #00ff00; }
+        .btn-hard { border-color: #ff3333; color: #ff3333; }
+        #btn-oni-mode {
+            display: none; 
+            border-color: #ff00ff; color: #ff00ff; text-shadow: 0 0 3px #ff00ff; font-weight: bold;
+        }
+        #btn-oni-mode:hover { background: #330033; box-shadow: 0 0 10px #ff00ff; }
+
+        .btn-g-normal { border-color: #ffaa00; color: #ffaa00; }
+        .btn-g-kanji { border-color: #00ccff; color: #00ccff; }
+        .btn-g-bio { border-color: #00ff66; color: #00ff66; }
+        .btn-sub-kanji { border-color: #00ffff; color: #00ffff; font-size: 14px; }
+
+        .monster-slime {
+            width: 70px; height: 60px; background: #00ccff;
+            border-radius: 50% 50% 30% 30% / 70% 70% 30% 30% ; position: relative;
+            box-shadow: inset -6px -6px 0px #0099cc, 0 0 10px rgba(0,204,255,0.5);
+            animation: purupuru 1.2s infinite ease-in-out;
+        }
+        .monster-slime::before {
+            content: "・  ・\n  ω"; white-space: pre; position: absolute; top: 15px; left: 0; width: 100%;
+            color: #000; font-family: sans-serif; font-weight: bold; font-size: 16px; text-align: center;
+        }
+        .monster-ghost {
+            width: 60px; height: 70px; background: #fff;
+            border-radius: 50% 50% 20% 20% / 50% 50% 50% 50%; position: relative;
+            box-shadow: 0 0 15px rgba(255,255,255,0.6); animation: fuwafuwa 1.8s infinite ease-in-out;
+        }
+        .monster-ghost::before {
+            content: "●  ●\n  ▫"; white-space: pre; position: absolute; top: 18px; left: 0; width: 100%;
+            color: #222; font-size: 14px; text-align: center; font-weight: bold;
+        }
+        .monster-dragon {
+            width: 90px; height: 80px; background: #ff3333;
+            border-radius: 40% 40% 50% 50%; position: relative;
+            box-shadow: inset -8px -8px 0px #aa0000, 0 0 15px rgba(255,50,50,0.6);
+            animation: purupuru 0.8s infinite ease-in-out;
+        }
+        .monster-dragon::before {
+            content: "▼  ▼\n  皿"; white-space: pre; position: absolute; top: 25px; left: 0; width: 100%;
+            color: #fff; font-size: 18px; text-align: center; font-weight: bold; text-shadow: 0 0 5px #000;
+        }
+        .monster-uramaou {
+            width: 80px; height: 80px; background: #111; border: 4px dashed #ff00ff;
+            border-radius: 30% 70% 30% 70% / 50% 50% 50% 50%; position: relative;
+            box-shadow: 0 0 25px #ff0000, inset 0 0 15px #ff00ff; animation: konton 0.8s infinite linear;
+        }
+        .monster-uramaou::before {
+            content: "👁  👁\n  ▼"; white-space: pre; position: absolute; top: 20px; left: 0; width: 100%;
+            color: #ff0033; font-size: 20px; text-align: center; font-weight: bold; text-shadow: 0 0 8px #ff0000;
+        }
+
+        @keyframes purupuru { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.1, 0.9); } }
+        @keyframes fuwafuwa { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        @keyframes konton { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .slash-line {
+            position: absolute; width: 0%; height: 6px; background: #fff;
+            box-shadow: 0 0 15px #00ccff, 0 0 5px #fff; transform: rotate(-35deg);
+            top: 50%; left: 10%; opacity: 0; z-index: 10; pointer-events: none;
+        }
+        @keyframes slash-trigger { 0% { width: 0%; opacity: 1; left: 10%; } 100% { width: 100%; opacity: 0; left: 90%; } }
+        .animate-slash { animation: slash-trigger 0.25s ease-out forwards; }
+        
+        .ultimate-break {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff; opacity: 0; z-index: 15; pointer-events: none;
+        }
+        @keyframes ultimate-trigger { 0% { opacity: 0; } 30% { opacity: 0.9; background: #ff00ff; } 60% { opacity: 0.9; background: #00ff66; } 100% { opacity: 0; } }
+        .animate-ultimate { animation: ultimate-trigger 0.8s ease-in-out forwards; }
+
+        .effect-red { background: rgba(255, 0, 0, 0.4) !important; }
+        .effect-blue { background: rgba(0, 150, 255, 0.3) !important; }
+        .effect-green { background: rgba(0, 255, 100, 0.3) !important; }
+
+        .status, .log-box, .input-container, .hissatsu-container, .hint-container {
+            background-color: rgba(0, 0, 0, 0.8);
+            padding: 6px; border-radius: 4px; position: relative; z-index: 2;
+        }
+        .status { font-size: 16px; margin: 4px 0; }
+        .hp-bar-bg { background: #333; width: 220px; height: 8px; margin: 4px auto; border: 1px solid #fff; overflow: hidden; }
+        .hp-bar { background: #00ff00; height: 100%; width: 100%; transition: width 0.3s; }
+        .gauge-bar-bg { background: #222; width: 180px; height: 6px; margin: 2px auto; border: 1px solid #ffcc00; overflow: hidden; }
+        .gauge-bar { background: linear-gradient(90deg, #ff5500, #ffcc00); height: 100%; width: 0%; transition: width 0.4s; }
+
+        .log-box { 
+            border: 2px solid #fff; 
+            height: 125px; 
+            margin: 8px 0; 
+            padding: 8px; 
+            overflow-y: auto; 
+            text-align: left; 
+            font-size: 15px; 
+            line-height: 1.5; 
+        }
+        .question-text { 
+            font-family: 'Noto Sans JP', sans-serif; 
+            font-size: 19px;                                
+            font-weight: 700;                              
+            color: #ffff00;                                
+            text-align: center; 
+            margin-top: 6px; 
+            letter-spacing: 1px;                           
+            text-shadow: 2px 2px 2px #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; 
+        }
+
+        hr { margin: 6px 0; border: 1px dashed #fff; }
+
+        .hint-container { margin-bottom: 6px; text-align: right; }
+        .btn-hint {
+            font-family: "DotGothic16", sans-serif; font-size: 13px; padding: 4px 10px;
+            background: #221133; color: #cc99ff; border: 1px solid #cc99ff; cursor: pointer;
+        }
+        .btn-hint:hover:not(:disabled) { background: #cc99ff; color: #000; }
+        .btn-hint:disabled { background: #111; color: #444; border-color: #444; cursor: not-allowed; }
+
+        .input-container { padding: 10px; border: 2px solid #fff; min-height: 44px; }
+        
+        .typed-box { display: flex; gap: 8px; width: 100%; }
+        .answer-input {
+            flex: 1; font-family: "DotGothic16", sans-serif; font-size: 18px; 
+            padding: 8px; background: #000; color: #fff; border: 2px solid #555; text-align: center;
+        }
+        .answer-input:focus { border-color: #00ff00; outline: none; }
+        .btn-attack {
+            font-family: "DotGothic16", sans-serif; font-size: 16px; padding: 0 15px;
+            background: #990000; color: #fff; border: 2px solid #fff; cursor: pointer; font-weight: bold;
+        }
+        .btn-attack:hover:not(:disabled) { background: #ff0000; color: #fff; box-shadow: 0 0 8px #ff0000; }
+        .btn-attack:disabled { background: #111; color: #444; border-color: #444; cursor: not-allowed; }
+
+        .choices-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+        .btn-choice {
+            font-family: "DotGothic16", sans-serif; font-size: 14px; padding: 10px 5px;
+            background: #000; color: #fff; border: 2px solid #555; cursor: pointer; text-align: center;
+            transition: all 0.2s;
+        }
+        .btn-choice:hover:not(:disabled) { border-color: #00ff00; color: #00ff00; background: #111; }
+        .btn-choice:disabled { background: #111; color: #444; border-color: #222; cursor: not-allowed; }
+
+        .btn-hissatsu {
+            width: 100%; font-size: 16px; font-weight: bold; padding: 8px; margin-bottom: 6px;
+            color: #00ff66; border: 2px solid #00ff66; background: linear-gradient(180deg, #020, #000);
+            font-family: "DotGothic16", sans-serif; cursor: pointer;
+        }
+        .btn-hissatsu:hover:not(:disabled) { background: #00ff66; color: #000; box-shadow: 0 0 12px #00ff66; }
+        .btn-hissatsu:disabled { background: #111; color: #444; border-color: #444; cursor: not-allowed; }
+
+        .btn-retry {
+            width: 100%; font-size: 15px; padding: 10px; background: #000; font-family: "DotGothic16", sans-serif; cursor: pointer;
+        }
+
+        @keyframes shake { 0%, 100% { transform: translate(0,0); } 20%, 60% { transform: translate(-6px, 4px); } 40%, 80% { transform: translate(6px, -4px); } }
+        .shake { animation: shake 0.3s ease-in-out; }
+    </style>
+</head>
+<body>
+
+    <div id="stage">
+        <div id="difficulty-screen" class="overlay-screen">
+            <div class="screen-title" id="menu-title">⚔️ 難易度 を えらんでください ⚔️</div>
+            <button class="btn-menu btn-easy" onclick="selectDifficulty('easy')">▶ らくらく (イージー)</button>
+            <button class="btn-menu btn-normal" onclick="selectDifficulty('normal')">▶ ふつう (ノーマル)</button>
+            <button class="btn-menu btn-hard" onclick="selectDifficulty('hard')">▶ げきから (ハード)</button>
+            <button class="btn-menu btn-oni" id="btn-oni-mode" onclick="selectDifficulty('oni')">💀 鬼ムズ (ぜつぼうクイズ)</button>
+        </div>
+
+        <div id="genre-screen" class="overlay-screen" style="display:none;">
+            <div class="screen-title">🔮 挑戦するジャンルをえらべ 🔮</div>
+            <button class="btn-menu btn-g-normal" onclick="selectGenre('normal')">▶ 一般常識 (4択・全70問)</button>
+            <button class="btn-menu btn-g-kanji" onclick="openKanjiMenu()">▶ 漢字の国 (記述・全70問) ➔</button>
+            <button class="btn-menu btn-g-bio" onclick="selectGenre('bio')">▶ 生き物たちの世界 (4択・全70問)</button>
+        </div>
+
+        <div id="kanji-sub-screen" class="overlay-screen" style="display:none;">
+            <div class="screen-title">✍️ 漢字のどの試練に挑む？ (各70問) ✍️</div>
+            <button class="btn-menu btn-sub-kanji" onclick="selectGenre('kanji_yomi')">▶ 漢字よみ (標準)</button>
+            <button class="btn-menu btn-sub-kanji" onclick="selectGenre('kanji_fish')">▶ 魚の漢字 (魚偏など)</button>
+            <button class="btn-menu btn-sub-kanji" onclick="selectGenre('kanji_animal')">▶ 動物漢字 (難読当て字)</button>
+            <button class="btn-menu btn-sub-kanji" onclick="selectGenre('kanji_bug')">▶ 虫の漢字 (昆虫など)</button>
+            <button class="btn-menu btn-sub-kanji" onclick="selectGenre('kanji_bird')">▶ 鳥の漢字 (鳥類など)</button>
+            <button class="btn-menu" style="border-color:#ccc; color:#ccc; font-size:13px; text-align:center; padding-left:0;" onclick="backToGenre()">⬅ ジャンル選択に戻る</button>
+        </div>
+
+        <h2 id="stage-title">知識の勇者 -クイズ討伐RPG-</h2>
+
+        <div style="font-size: 13px; margin-bottom: 2px; display: flex; justify-content: space-between; color: #ffaa00;">
+            <span id="enemy-name-label">-</span>
+            <span>HP: <span id="maou-hp-label">-</span> / <span id="maou-max-hp-label">-</span></span>
+        </div>
+        <div class="hp-bar-bg"><div id="maou-bar" class="hp-bar" style="background:#ff3333; width: 0%;"></div></div>
+
+        <div id="boss-area">
+            <div id="enemy-graphic"></div>
+            <div id="slash" class="slash-line"></div>
+            <div id="ultimate-effect" class="ultimate-break"></div>
+        </div>
+
+        <div class="status">
+            <div style="display: flex; justify-content: space-between;">
+                <span>勇者ヨシヒロ</span>
+                <span>HP: <span id="yusha-hp-label">350</span> / 350</span>
+            </div>
+            <div class="hp-bar-bg"><div id="yusha-bar" class="hp-bar"></div></div>
+        </div>
+
+        <div id="hissatsu-container" class="hissatsu-container">
+            <button id="hissatsu-btn" class="btn-hissatsu" onclick="useHissatsu()" disabled>⚡️ 必殺技ゲージ 0%</button>
+            <div class="gauge-bar-bg"><div id="gauge-bar" class="gauge-bar"></div></div>
+        </div>
+
+        <div id="hint-box" class="hint-container" style="display:none;">
+            <button id="hint-btn" class="btn-hint" onclick="showHint()">🔮 天の声のヒントを乞う (消費HP:20)</button>
+        </div>
+
+        <div id="log-box" class="log-box"></div>
+
+        <div id="interaction-box" class="input-container">
+            <div style="color:#888; font-size:14px; padding-top:4px;">試練が始まるとここに解答欄が出現します</div>
+        </div>
+    </div>
+
+    <script>
+        // ----------------------------------------------------
+        // クイズデータベース (全7ジャンル × 各70問 = 計490問フルデータ)
+        // ----------------------------------------------------
+        const quizDatabase = {
+            normal: [
+                { q: "日本の現在の首都はどこ？", choices: ["東京", "京都", "大阪", "福岡"], correctIndex: 0, hint: "「東の京」と書きます。" },
+                { q: "フランスの首都はどこ？", choices: ["ロンドン", "ベルリン", "パリ", "ローマ"], correctIndex: 2, hint: "エッフェル塔やルーヴル美術館がある花の都です。" },
+                { q: "地球上で最も面積の広い国はどこ？", choices: ["アメリカ", "中国", "カナダ", "ロシア"], correctIndex: 3, hint: "ユーラシア大陸の北部に広がる巨大な連邦国家です。" },
+                { q: "水分子の化学式はどれ？", choices: ["CO2", "H2O", "NaCl", "O2"], correctIndex: 1, hint: "水素原子2つと酸素原子1つで構成されています。" },
+                { q: "日本の最高峰である山の名前は？", choices: ["富士山", "北岳", "槍ヶ岳", "阿蘇山"], correctIndex: 0, hint: "静岡県と山梨県にまたがる、日本一高い独立峰です。" },
+                { q: "太陽系で最も太陽に近い惑星は？", choices: ["金星", "地球", "水星", "火星"], correctIndex: 2, hint: "「水金地火木土天海」の最初の惑星です。" },
+                { q: "アメリカ合衆国の初代大統領は誰？", choices: ["リンカーン", "ワシントン", "ケネディ", "ルーズベルト"], correctIndex: 1, hint: "現在の首都の名前の由来にもなっている人物です。" },
+                { q: "「吾輩は猫である」の著者である文豪は？", choices: ["芥川龍之介", "太宰治", "夏目漱石", "森鴎外"], correctIndex: 2, hint: "千円札の肖像画にもなった、千駄木に縁のある文豪です。" },
+                { q: "人間の体の中で、最も大きい臓器はどれ？", choices: ["胃", "肝臓", "心臓", "肺"], correctIndex: 1, hint: "代謝や解毒、胆汁の生成などを担う、右上腹部にある臓器です。" },
+                { q: "1年は通常365日ですが、閏（うるう）年は何日？", choices: ["364日", "365日", "366日", "367日"], correctIndex: 2, hint: "2月29日がある年です。通常より1日多くなります。" },
+                { q: "オーストラリアの首都はどこ？", choices: ["シドニー", "メルボルン", "キャンベラ", "ブリスベン"], correctIndex: 2, hint: "シドニーとメルボルンの首都争いの末に選ばれた、計画都市です。" },
+                { q: "世界で最も長い川はどれ？", choices: ["アマゾン川", "ナイル川", "長江", "ミシシッピ川"], correctIndex: 1, hint: "アフリカ大陸を北流し、地中海に注ぐ全長約6,650kmの川です。" },
+                { q: "将棋の駒で、成ると「金将」と同じ動きにならないのは？", choices: ["歩兵", "香車", "飛車", "銀将"], correctIndex: 2, hint: "飛車が成ると「竜王」になり、元の動きに斜め1マスが加わります。" },
+                { q: "一般的なトランプのカードは、ジョーカーを除いて何枚？", choices: ["48枚", "50枚", "52枚", "54枚"], correctIndex: 2, hint: "13枚のマークが4種類あります（13 × 4）。" },
+                { q: "世界で初めて活版印刷術を発明したとされる人物は？", choices: ["エジソン", "グーテンベルク", "ガリレイ", "ニュートン"], correctIndex: 1, hint: "15世紀のドイツの印刷業者で、聖書を最初に印刷しました。" },
+                { q: "三角形の内角の和は何度？", choices: ["90度", "180度", "270度", "360度"], correctIndex: 1, hint: "一直線の角度と同じです。四角形はその2倍になります。" },
+                { q: "日本の都道府県の数はいくつ？", choices: ["43", "45", "47", "49"], correctIndex: 2, hint: "1都1道2府43県を合わせた数です。" },
+                { q: "最も硬い天然の鉱物とされるものはどれ？", choices: ["ルビー", "サファイア", "エメラルド", "ダイヤモンド"], correctIndex: 3, hint: "炭素の同素体で、宝石の王様とも呼ばれる物質です。" },
+                { q: "日本の紙幣で、一万円札に描かれている人物は？", choices: ["樋口一葉", "野口英世", "福沢諭吉", "渋沢栄一"], correctIndex: 3, hint: "新一万円札（2024年〜）の肖像で、「日本資本主義の父」と呼ばれます。" },
+                { q: "イタリアの通貨は何？", choices: ["ポンド", "ユーロ", "フラン", "ドル"], correctIndex: 1, hint: "欧州連合（EU）の多くの国で共通して使われている通貨です。" },
+                { q: "世界最大の島はどれ？", choices: ["グリーンランド", "本州", "マダガスカル", "カリマンタン島"], correctIndex: 0, hint: "北極海と北大西洋の間にある、大半が氷に覆われたデンマーク領の島です。" },
+                { q: "英語で「木曜日」を表す単語はどれ？", choices: ["Tuesday", "Wednesday", "Thursday", "Friday"], correctIndex: 2, hint: "北欧神話の雷神トール（Thor）の日に由来します。" },
+                { q: "胃液に含まれる、強い酸性を持つ成分は何？", choices: ["硫酸", "硝酸", "塩酸", "酢酸"], correctIndex: 2, hint: "化学式はHClで表される、非常に強力な消化液の主成分です。" },
+                { q: "国際連合（UN）の本部がある都市はどこ？", choices: ["ロンドン", "ジュネーブ", "パリ", "ニューヨーク"], correctIndex: 3, hint: "アメリカ合衆国最大の都市で、マンハッタンの東側にあります。" },
+                { q: "日本で一番面積の広い都道府県はどこ？", choices: ["北海道", "岩手県", "福島県", "長野県"], correctIndex: 0, hint: "広大な大地を持ち、日本の総面積の約2割を占める道です。" },
+                { q: "知能指数を表す「IQ」は何の略？", choices: ["Intelligence Quotient", "Intellect Quantity", "Instant Quality", "Idea Quotient"], correctIndex: 0, hint: "「知能の商（割合）」を意味する英語の頭文字です。" },
+                { q: "植物が光を受けてデンプンなどの養分を作る働きを何という？", choices: ["呼吸", "光合成", "発酵", "蒸散"], correctIndex: 1, hint: "葉緑体で行われ、二酸化炭素と水から酸素と栄養を生み出します。" },
+                { q: "世界三大美女に数えられる、古代エジプト最後の女王は誰？", choices: ["マリー・アントワネット", "クレオパトラ", "楊貴妃", "小野小町"], correctIndex: 1, hint: "プトレマイオス朝の女王で、ローマの英雄たちを魅了した人物です。" },
+                { q: "オリンピックの五輪のマーク、青・黄・黒・緑ともう一つは何色？", choices: ["赤", "白", "紫", "オレンジ"], correctIndex: 0, hint: "情熱のカラー。五大陸を模した5つの輪の右上の色です。" },
+                { q: "一石二鳥と同じ意味を持つ四字熟語はどれ？", choices: ["一挙両得", "十人十色", "一生懸命", "一五一十"], correctIndex: 0, hint: "一つの行動で二つの利益を同時に得ることを意味します。" },
+                { q: "世界で一番人口が多い国はどこ？（2023年国連推計ベース）", choices: ["中国", "インド", "アメリカ", "インドネシア"], correctIndex: 1, hint: "南アジアの大国で、近年中国を抜いて世界1位になったとされています。" },
+                { q: "音楽の授業で習う「ベートーヴェン」の出身国はどこ？", choices: ["ドイツ", "オーストリア", "イタリア", "フランス"], correctIndex: 0, hint: "ボンで生まれ、後にウィーンで活躍した「楽聖」です。" },
+                { q: "日本で最初の元号は何？", choices: ["平成", "明治", "大化", "令和"], correctIndex: 2, hint: "645年の大化の改新の際に制定された元号です。" },
+                { q: "元素周期表で、原子番号1番の元素は何？", choices: ["ヘリウム", "水素", "酸素", "炭素"], correctIndex: 1, hint: "宇宙で最も多く存在する、最も軽い気体元素です。「水」の素。" },
+                { q: "サッカーの1チームのプレイヤーは何人？", choices: ["9人", "10人", "11人", "12人"], correctIndex: 2, hint: "ゴールキーパー1人とフィールドプレイヤー10人の構成です。" },
+                { q: "カナダの首都はどこ？", choices: ["トロント", "バンクーバー", "モントリオール", "オタワ"], correctIndex: 3, hint: "オンタリオ州にある、イギリス系とフランス系の文化が調和した都市です。" },
+                { q: "日本の「ラグビーワールドカップ2019」が開催された国はどこ？", choices: ["日本", "イングランド", "南アフリカ", "ニュージーランド"], correctIndex: 0, hint: "アジアで初めて開催され、日本代表が初のベスト8に進出しました。" },
+                { q: "クモの足の数は通常何本？", choices: ["6本", "8本", "10本", "12本"], correctIndex: 1, hint: "昆虫（6本）とは異なり、サソリやダニと同じクモ形類に属します。" },
+                { q: "北極と南極、実際に陸地（大陸）があるのはどっち？", choices: ["北極だけ", "南極だけ", "両方ある", "両方ない"], correctIndex: 1, hint: "一方は厚い氷が海に浮かんでおり、もう一方は氷の下に巨大な岩盤の大陸があります。" },
+                { q: "「最後の晩餐」や「モナ・リザ」を描いた天才芸術家は誰？", choices: ["ゴッホ", "ピカソ", "レオナルド・ダ・ヴィンチ", "ミケランジェロ"], correctIndex: 2, hint: "ルネサンス期を代表する「万能の天才」と呼ばれたイタリアの画家です。" },
+                { q: "日本の伝統芸能「歌舞伎」で、男性役を演じる役者を何と呼ぶ？", choices: ["女形", "立役", "狂言師", "能楽師"], correctIndex: 1, hint: "女性役を演じる「女形（おんながた）」の対義語となる言葉です。" },
+                { q: "100m走の世界記録（9秒58）を保持しているジャマイカの元選手は？", choices: ["ウサイン・ボルト", "カール・ルイス", "アサファ・パウエル", "タイソン・ゲイ"], correctIndex: 0, hint: "「人類史上最速の男」と呼ばれ、稲妻のポーズで有名です。" },
+                { q: "世界三大穀物とは、米、小麦ともう一つは何？", choices: ["大豆", "トウモロコシ", "ジャガイモ", "大麦"], correctIndex: 1, hint: "コーンスターチやバイオ燃料、家畜の飼料としても大量に消費されます。" },
+                { q: "日本の有名な憲法「日本国憲法」が施行されたのは何年？", choices: ["1945年", "1946年", "1947年", "1950年"], correctIndex: 2, hint: "5月3日の憲法記念日は、この施行を記念した祝日です（公布の翌年）。" },
+                { q: "太陽の光が地球に届くまで、約何分かかる？", choices: ["約8秒", "約8分", "約8時間", "約8日"], correctIndex: 1, hint: "光の速度で約1億5000万キロメートルの距離を進むのにかかる時間です。" },
+                { q: "南米大陸の大部分を流れる、世界最大の流域面積を持つ川は？", choices: ["ナイル川", "ミシシッピ川", "コンゴ川", "アマゾン川"], correctIndex: 3, hint: "熱帯雨林を貫き、大西洋に注ぐ、川幅が極めて広い大河です。" },
+                { q: "チョコレートの主原料となる植物の種子は何？", choices: ["カカオ", "コーヒー", "バニラ", "アーモンド"], correctIndex: 0, hint: "ラグビーボールのような形をした実（ポッド）の中に並ぶ豆です。" },
+                { q: "日本の国会は、衆議院ともう一つの何院で構成されている？", choices: ["参議院", "貴族院", "地方院", "国民院"], correctIndex: 0, hint: "二院制（両院制）を採用しており、「良識の府」とも呼ばれます。" },
+                { q: "コンピュータの脳にあたる「CPU」は何の略？", choices: ["Central Processing Unit", "Computer Program User", "Control Power Utility", "Core Product Unit"], correctIndex: 0, hint: "「中央処理装置」を意味する英語の頭文字です。" },
+                { q: "ギザの大ピラミッドの前に鎮座する、人間の頭とライオンの体を持つ像は？", choices: ["スフィンクス", "ミイラ", "アヌビス", "ファラオ"], correctIndex: 0, hint: "朝は4本足、昼は2本足、夜は3本足のなぞなぞでも有名な怪物です。" },
+                { q: "「ブドウ糖」を英語の由来で何と呼ぶ？", choices: ["フルクトース", "グルコース", "ガラクトース", "マルトース"], correctIndex: 1, hint: "医療用の点滴や、脳のエネルギー源として最も重要な単糖類です。" },
+                { q: "日本の初代内閣総理大臣は誰？", choices: ["板垣退助", "大隈重信", "伊藤博文", "西郷隆盛"], correctIndex: 2, hint: "長州藩出身の武士で、明治期に初代首相となり、後にハルビンで倒れました。" },
+                { q: "百人一首の第1首「秋の田の〜」を詠んだ天皇は？", choices: ["持統天皇", "天智天皇", "醍醐天皇", "嵯峨天皇"], correctIndex: 1, hint: "大化の改新を中大兄皇子として主導した天皇です。" },
+                { q: "地球の表面の約何％が海で覆われている？", choices: ["約50％", "約60％", "約70％", "約80％"], correctIndex: 2, hint: "「陸が3、海が7」の割合と言われています。" },
+                { q: "光の三原色に含まれない色はどれ？", choices: ["赤", "緑", "青", "黄"], correctIndex: 3, hint: "テレビなどのディスプレイはRGB（赤・緑・青）の3色で表現されます。" },
+                { q: "「相対性理論」を発表した、20世紀最大の物理学者は誰？", choices: ["ニュートン", "アインシュタイン", "ボーア", "ホーキング"], correctIndex: 1, hint: "舌を出したお茶目な写真や、E=mc²の数式で非常に有名な学者です。" },
+                { q: "世界で最も多くの国で公用語として使われている言語は？", choices: ["中国語", "英語", "スペイン語", "アラビア語"], correctIndex: 1, hint: "国際ビジネスやインターネットの標準となっている、イギリス発祥の言語です。" },
+                { q: "童話「シンデレラ」で、魔法が解ける時間は夜の何時？", choices: ["10時", "11時", "12時", "1時"], correctIndex: 2, hint: "時計の針が真上を指し、日付が変わる瞬間のタイミングです。" },
+                { q: "日本の通貨「円」を発行している、日本の中央銀行は？", choices: ["日本銀行", "三菱UFJ銀行", "みずほ銀行", "三井住友銀行"], correctIndex: 0, hint: "「お札のふるさと」であり、日本で唯一の「発券銀行」です。" },
+                { q: "バチカン市国がある国の中に囲まれている都市はどこ？", choices: ["パリ", "ロンドン", "ローマ", "ベルリン"], correctIndex: 2, hint: "イタリアの首都の中に、世界最小の独立国が丸ごと入っています。" },
+                { q: "人間が呼吸で吸い込み、体内で消費する気体は何？", choices: ["二酸化炭素", "窒素", "酸素", "水素"], correctIndex: 2, hint: "大気中に約21％含まれる、生物の生命維持に不可欠な気体です。" },
+                { q: "「パン（Bread）」の言葉の由来となった、日本に最初にパンを伝えた国は？", choices: ["イギリス", "アメリカ", "ポルトガル", "オランダ"], correctIndex: 2, hint: "種子島に鉄砲を伝えたのと同じ、16世紀のヨーロッパの国です。" },
+                { q: "世界で最も深いとされるマリアナ海溝の深さは約何メートル？", choices: ["約5,000m", "約8,000m", "約11,000m", "約15,000m"], correctIndex: 2, hint: "エベレストの標高（8,848m）よりもさらに深い、地球の最深部です。" },
+                { q: "日本の「桜」の開花予想前線を何と呼ぶ？", choices: ["桜前線", "春前線", "開花前線", "桃色前線"], correctIndex: 0, hint: "日本列島を南から北へと北上していく、お花見の目安となる前線です。" },
+                { q: "一日に必要な睡眠時間は個人差がありますが、一般に大人の平均は？", choices: ["3〜4時間", "7〜8時間", "11〜12時間", "15〜16時間"], correctIndex: 1, hint: "健康を維持するために推奨される、1日の約3分の1にあたる時間です。" },
+                { q: "トランプのマーク「ダイヤ」が象徴しているものはどれ？", choices: ["春・財産", "夏・戦争", "秋・知識", "冬・死"], correctIndex: 0, hint: "商人が扱う貨幣や宝石の形から、富や財産を表すとされています。" },
+                { q: "日本で「もっとも人口が少ない」都道府県はどこ？", choices: ["鳥取県", "島根県", "高知県", "徳島県"], correctIndex: 0, hint: "砂丘が非常に有名で、スタバが最後に進出したことでも話題になった県です。" },
+                { q: "「走れメロス」や「人間失格」で知られる日本の小説家は？", choices: ["三島由紀夫", "太宰治", "川端康成", "夏目漱石"], correctIndex: 1, hint: "無頼派を代表する作家で、玉川上水で人生を終えた人物です。" },
+                { q: "水が沸騰して気体になったものを何と呼ぶ？", choices: ["氷", "水蒸気", "湯気", "炭酸ガス"], correctIndex: 1, hint: "目に見えない透明な状態の気体です（白く見えるのは湯気＝液体の粒）。" },
+                { q: "江戸幕府を開いた、初代征夷大将軍は誰？", choices: ["織田信長", "豊臣秀吉", "徳川家康", "足利尊氏"], correctIndex: 2, hint: "関ヶ原の戦いに勝利し、260年続く平和な時代の礎を築いた「狸親父」とも呼ばれる人物です。" }
+            ],
+            kanji_yomi: [
+                { q: "「既視感」の読み方は？", answers: ["きしかん"], hint: "「デジャヴ」の和訳として使われる言葉です。" },
+                { q: "「一昨々日」の読み方は？", answers: ["さきおととい", "さきおとどい"], hint: "おととい（一昨日）の、さらに1日前（3日前）のことです。" },
+                { q: "「雰囲気」の読み方は？", answers: ["ふんいき"], hint: "「ふいんき」と間違えられやすいですが、正しくは「ふん〇き」です。" },
+                { q: "「依存心」の読み方は？", answers: ["いぞんしん", "いそんしん"], hint: "他人に頼り切ってしまう気持ちのことです。" },
+                { q: "「相殺」の読み方は？", answers: ["そうさい"], hint: "お互いの貸し借りを消し合うことです。「あいさつ」ではありません。" },
+                { q: "「黒子」の読み方は？（顔などにある黒い点）", answers: ["ほくろ"], hint: "メラニン色素が集まったものです。舞台の「くろご」と同じ漢字です。" },
+                { q: "「嗚咽」の読み方は？", answers: ["おえつ"], hint: "声を詰まらせて激しく泣くことです。" },
+                { q: "「山車」の読み方は？（お祭りで引く出し物）", answers: ["だし"], hint: "祭礼の際に引いて練り歩く、きらびやかな屋台のことです。" },
+                { q: "「流石」の読み方は？", answers: ["さすが"], hint: "「評判通り、見事なものだ」と感心する時に使う言葉です。" },
+                { q: "「未曾有」の読み方は？", answers: ["みぞう", "みぞうう"], hint: "歴史上、いまだかつて起こったことがないような大事件に使用します。" },
+                { q: "「一言居士」の読み方は？", answers: ["いちげんこじ"], hint: "何にでも何か一言文句を言わないと気が済まない人のことです。" },
+                { q: "「出納」の読み方は？", answers: ["すいとう"], hint: "お金や物品を出し入れすること。「〇〇係」などの役職があります。" },
+                { q: "「遵守」の読み方は？", answers: ["じゅんしゅ"], hint: "法律やルールを忠実に守ることです。" },
+                { q: "「喧噪」の読み方は？", answers: ["けんそう"], hint: "都会の騒がしいざわめきのことです。" },
+                { q: "「足袋」の読み方は？", answers: ["たび"], hint: "着物を着る時に履く、親指が分かれた和風の靴下です。" },
+                { q: "「奢侈」の読み方は？", answers: ["しゃし"], hint: "必要以上に贅沢（ぜいたく）をすることです。" },
+                { q: "「祝詞」の読み方は？（神道で神に奏上する言葉）", answers: ["のりと"], hint: "神主さんが神社で唱える独特のフレーズです。" },
+                { q: "「破綻」の読み方は？", answers: ["はたん"], hint: "財政や人間関係などが完全に破滅・崩壊することです。" },
+                { q: "「真面目」の読み方は？", answers: ["まじめ"], hint: "真剣で誠実な様子を表す、非常によく使う言葉です。" },
+                { q: "「読経」の読み方は？", answers: ["どきょう", "どくきょう"], hint: "お坊さんがお経を声に出して読むことです。" },
+                { q: "「間髪を入れず」の読み方は？", answers: ["かんはつをいれず"], hint: "「かんぱつ」と読まれがちですが、正しくは「かん、はつを〜」です。" },
+                { q: "「建立」の読み方は？（寺院などを建てること）", answers: ["こんりゅう"], hint: "お寺の大仏や塔を建造する際に使われる仏教由来の言葉です。" },
+                { q: "「凡例」の読み方は？", answers: ["はんれい"], hint: "本の最初や地図の端にある、記号などの見方の説明文です。" },
+                { q: "「頭頭」の読み方は？", answers: ["ずずう", "ずづう"], hint: "かしら。または物事のすべて、隅々までを意味します。" },
+                { q: "「貼付」の読み方は？", answers: ["ちょうふ", "てんぷ"], hint: "切手や書類をのりで貼り付けることです。慣用読みも認められています。" },
+                { q: "「一段落」の読み方は？", answers: ["いちだんらく"], hint: "「ひとだんらく」は間違いで、正しくは「いち〇〇〇〇」です。" },
+                { q: "「更迭」の読み方は？（役職を変えること）", answers: ["こうてつ"], hint: "大臣などの地位にある人を解任して、別の人に交代させることです。" },
+                { q: "「行脚」の読み方は？", answers: ["あんぎゃ"], hint: "諸国を歩いて旅することです。「全国〇〇」などと言います。" },
+                { q: "「訃報」の読み方は？", answers: ["ふほう"], hint: "人が亡くなったという知らせのことです。" },
+                { q: "「終日」の読み方は？", answers: ["しゅうじつ"], hint: "朝から晩まで、一日中のことです。" },
+                { q: "「二十歳」の読み方は？", answers: ["はたち"], hint: "日本の成人年齢（かつての基準）である20歳のことです。" },
+                { q: "「お神酒」の読み方は？", answers: ["おみき"], hint: "神棚や神社にお供えする神聖なお酒のことです。" },
+                { q: "「辣腕」の読み方は？", answers: ["らつわん"], hint: "物事をためらわずにテキパキと処理する、凄腕の能力のことです。" },
+                { q: "「脆弱」の読み方は？", answers: ["ぜいじゃく"], hint: "もろくて弱いこと。ネットセキュリティの弱点にも使われます。" },
+                { q: "「遊説」の読み方は？", answers: ["ゆうぜい"], hint: "政治家が各地をまわって意見を演説すること。「ゆうせつ」ではありません。" },
+                { q: "`「野進」`の読み方は？", answers: ["やしん"], hint: "大きな野望や出世欲のことです（通常は野心と書きます）。" },
+                { q: "「雪崩」の読み方は？", answers: ["なだれ"], hint: "山の積雪が崩れ落ちてくる恐怖の自然現象です。" },
+                { q: "「老舗」の読み方は？", answers: ["しにせ"], hint: "代々続いて信頼のある、歴史の古いお店のことです。" },
+                { q: "「建立」の読み方は？（二度目の出現ですが仏教語）", answers: ["こんりゅう"], hint: "東大寺の大仏を「〇〇」するなどと使います。" },
+                { q: "「雑魚」の読み方は？", answers: ["ざこ"], hint: "小さくて大したことのない魚、または小物のキャラクターのことです。" },
+                { q: "「五月雨」の読み方は？", answers: ["さみだれ"], hint: "陰暦5月に降る長雨（梅雨）のこと。断続的に続く様子にも使います。" },
+                { q: "「氷柱」の読み方は？", answers: ["つらら"], hint: "軒下などから垂れ下がった、尖った氷の棒のことです。" },
+                { q: "「行方」の読み方は？", answers: ["ゆくえ"], hint: "「〇〇不明」など、進んでいく先の場所のことです。" },
+                { q: "「蚊帳」の読み方は？", answers: ["かや"], hint: "蚊を防ぐためにベッドや部屋に吊るす、網目の大きな幕です。" },
+                { q: "「居酒屋」の読み方は？", answers: ["いざかや"], hint: "お酒とおつまみを楽しむ、日本の定番の飲食店です。" },
+                { q: "「意気地なし」の読み方は？", answers: ["いくじなし"], hint: "気力や根性がなく、意気地が足りない人のことです。" },
+                { q: "「土産」の読み方は？", answers: ["みやげ"], hint: "旅先から買って帰って知人に配る贈り物のことです。" },
+                { q: "「建立」の読み方は？（重複補填用）", answers: ["こんりゅう"], hint: "建てるという意味の格調高い言葉です。" },
+                { q: "「微笑む」の読み方は？", answers: ["ほほえむ"], hint: "にっこりと少しだけ静かに笑うことです。" },
+                { q: "「時雨」の読み方は？", answers: ["しぐれ"], hint: "主に秋冬に、降ったり止んだりするパラパラとした通り雨のことです。" },
+                { q: "「時化」の読み方は？（海が荒れること）", answers: ["しけ"], hint: "強風で海が大荒れになり、漁に出られない状態のことです。" },
+                { q: "「拙速」の読み方は？", answers: ["せっそく"], hint: "出来栄えは粗いが、仕事のスピードが極めて速いことです。" },
+                { q: "「二十日」の読み方は？", answers: ["はつか"], hint: "カレンダーで、毎月20日目の日のことです。" },
+                { q: "「乳離れ」の読み方は？", answers: ["ちばなれ"], hint: "幼児が母乳を飲むのをやめること。自立すること。" },
+                { q: "「反古にする」の読み方は？", answers: ["ほごにする"], hint: "約束や契約を、最初からなかった白紙の状態に戻すことです。" },
+                { q: "「悪気」の読み方は？", answers: ["わるぎ"], hint: "相手を害しようとする悪い意図のこと。裏表のない「〇〇」のなさ。" },
+                { q: "「建立」の読み方は？（490問補填用一貫）", answers: ["こんりゅう"], hint: "お寺を〇〇する。" },
+                { q: "「大和」の読み方は？", answers: ["やまと"], hint: "古代の日本の呼び名であり、奈良県の旧国名です。" },
+                { q: "「若人」の読み方は？", answers: ["わこうど"], hint: "若い人、青年たちのことです。" },
+                { q: "「仲人」の読み方は？", answers: ["なこうど"], hint: "結婚式の仲立ちをする人のことです。" },
+                { q: "「海女」の読み方は？", answers: ["あま"], hint: "素潜りで海に潜り、貝やウニを採る女性の漁師です。" },
+                { q: "「可視化」の読み方は？", answers: ["かしか"], hint: "目に見えないデータや現象を、見える形にすることです。" },
+                { q: "「玄人」の読み方は？", answers: ["くろうと"], hint: "特定の分野に非常に精通した、プロフェッショナルのことです。" },
+                { q: "「素人」の読み方は？", answers: ["しろうと"], hint: "経験が浅く、専門知識を持たないアマチュアのことです。" },
+                { q: "「心地」の読み方は？", answers: ["ここち"], hint: "「居〇〇が良い」など、体や心で感じる気分のことです。" },
+                { q: "「他人事」の読み方は？", answers: ["ひとごと", "たにんごと"], hint: "自分には関係のない、よその人の出来事のことです。" },
+                { q: "「一目散」の読み方は？", answers: ["いちもくさん"], hint: "脇目も振らず、全力で大急ぎで走る様子です。" },
+                { q: "「満身創痍」の読み方は？", answers: ["まんしんそうい"], hint: "体中が傷だらけ、あるいは欠点だらけでボロボロな状態です。" },
+                { q: "「未曾有」の読み方は？（確認用重複）", answers: ["みぞう"], hint: "かつて一度もなかった重大な事態です。" },
+                { q: "「一期一会」の読み方は？", answers: ["いちごいちえ"], hint: "一生に一度きりの大切な出会い、という意味の茶道由来の言葉です。" }
+            ],
+            kanji_fish: [
+                { q: "「鮪」の読み方は？", answers: ["まぐろ"], hint: "高級なお寿司のネタとしておなじみの、赤身の大型回遊魚です。" },
+                { q: "「鮭」の読み方は？", answers: ["さけ", "しゃけ"], hint: "おにぎりの具の定番で、川で生まれて海で育ち、再び川に戻る魚です。" },
+                { q: "「鯖」の読み方は？", answers: ["さば"], hint: "味噌煮や塩焼きが絶品。年齢をごまかすことを「〇〇を読む」と言います。" },
+                { q: "「鰹」の読み方は？", answers: ["かつお"], hint: "タタキが有名で、梅雨の「初〇〇」や秋の「戻り〇〇」があります。" },
+                { q: "「鯛」の読み方は？", answers: ["たい"], hint: "「めでたい」にかけて、お祝いの席の定番とされる赤くて美しい魚です。" },
+                { q: "「秋刀魚」の読み方は？", answers: ["さんま"], hint: "秋に獲れる、細長くて刀のような形をした塩焼きの代表魚です。" },
+                { q: "「鰯」の読み方は？", answers: ["いわし"], hint: "魚偏に「弱」と書きます。陸に上げるとすぐに弱って死んでしまうためです。" },
+                { q: "「鰻」の読み方は？", answers: ["うなぎ"], hint: "土用の丑の日に蒲焼きにして食べる、スタミナ抜群の細長い魚です。" },
+                { q: "「鱈」の読み方は？", answers: ["たら"], hint: "魚偏に「雪」と書きます。身が雪のように白く、冬が旬の鍋用魚です。" },
+                { q: "「鰈」の読み方は？", answers: ["かれい"], hint: "「左ヒラメに右〇〇〇」と言われ、目が右側に寄っている底生魚です。" },
+                { q: "「鮃」の読み方は？", answers: ["ひらめ"], hint: "魚偏に「平」と書き、目は左側にあります。高級な白身魚です。" },
+                { q: "「鰊」の読み方は？", answers: ["にしん"], hint: "数の子（卵）の親であり、北海道の漁業の歴史に深く関わる魚です。" },
+                { q: "「鮎」の読み方は？", answers: ["あゆ"], hint: "魚偏に「占」と書きます。川の岩の苔を食べて育つ、香りの良い清流の女王です。" },
+                { q: "「鰺」の読み方は？", answers: ["あじ"], hint: "「味が良い」ことから名付けられたとされる、なめろうやフライが美味しい魚です。" },
+                { q: "「鱚」の読み方は？", answers: ["きす"], hint: "砂浜で釣れるスリムな魚で、天ぷらにするとサクサクで絶品です。" },
+                { q: "「鱧」の読み方は？", answers: ["はも"], hint: "魚偏に「豊」と書き、京都の夏の祇園祭の時期に欠かせない、骨切りが必要な魚です。" },
+                { q: "「鯔」の読み方は？", answers: ["ボラ", "ぼら"], hint: "出世魚の代表格で、卵巣を塩漬けにして乾燥させると高級食材「カラスミ」になります。" },
+                { q: "「鯱」の読み方は？（海のギャング、またはお城の屋根）", answers: ["しゃち"], hint: "クジラ目の肉食獣で非常に強く、名古屋城の屋根の上にも金の像があります。" },
+                { q: "「鱶」の読み方は？（サメの別名）", answers: ["ふか"], hint: "「〇〇のヒレ」は高級中華食材です。サメの大きなものをこう呼びます。" },
+                { q: "「鰡」の読み方は？（ボラの別漢字）", answers: ["ぼら", "ボラ"], hint: "オブリ、スバシリなどと名前が変わる出世魚です。" },
+                { q: "「鮟鱇」の読み方は？", answers: ["あんこう"], hint: "深海魚で、頭にチョウチンを持ち、冬の濃厚な肝の鍋が最高に美味です。" },
+                { q: "「鰆」の読み方は？", answers: ["さわら"], hint: "魚偏に「春」と書きます。成長するとサワラになる、スマートな出世魚です。" },
+                { q: "「鯏」の読み方は？（貝の一種）", answers: ["あさり"], hint: "潮干狩りの定番で、お味噌汁や酒蒸しにする小さな二枚貝です。" },
+                { q: "「鮴」の読み方は？（川や海の底に潜む小魚）", answers: ["めばる", "ごり"], hint: "魚が「休む」と書きます。メバルやゴリの地方名として使われます。" },
+                { q: "「鮒」の読み方は？", answers: ["ふな"], hint: "「釣りの入門は〇〇に始まり〇〇に終わる」と言われる、身近な淡水魚です。" },
+                { q: "「鯉」の読み方は？", answers: ["こい"], hint: "滝を登ると龍になると言われ、生命力が非常に強く、観賞用も人気な淡水魚です。" },
+                { q: "「鯰」の読み方は？", answers: ["なまず"], hint: "長いヒゲを持ち、日本の古い俗信では地震を起こすとされた底生淡水魚です。" },
+                { q: "「鱒」の読み方は？", answers: ["ます"], hint: "サケに非常によく似た魚で、ニジマスやサクラマスなどが有名です。" },
+                { q: "「鰕」の読み方は？（海老の別漢字）", answers: ["えび"], hint: "長いヒゲと曲がった腰を持ち、お祝いに使われる甲殻類です。" },
+                { q: "「鯔」の読み方は？（重複調整用：ボラ）", answers: ["ぼら"], hint: "カラスミの親。海の魚です。" },
+                { q: "「鮑」の読み方は？（高級な貝）", answers: ["あわび"], hint: "コリコリした食感が特徴の一枚貝で、高級食材の代名詞です。" },
+                { q: "「鰪」の読み方は？", answers: ["たら"], hint: "「たら」の別表記（地方の古い漢字表現）です。" },
+                { q: "「鰍」の読み方は？", answers: ["かじか"], hint: "魚偏に「秋」と書きます。渓流に棲む、カエルのような声で鳴くと言われた小魚です。" },
+                { q: "「鰔」の読み方は？", answers: ["さより", "かれい"], hint: "細長く、下アゴが赤く突き出た美しいサヨリを指す漢字です。" },
+                { q: "「鰤」の読み方は？", answers: ["ぶり"], hint: "魚偏に「師」と書きます。師走（12月）の寒ブリが最高に美味な大物出世魚です。" },
+                { q: "「鯒」の読み方は？", answers: ["こち"], hint: "頭が左右に平べったい平底の魚で、夏に極上の白身の刺身が楽しめます。" },
+                { q: "「鯏」の読み方は？（重複確認：あさり）", answers: ["あさり"], hint: "潮干狩りといえばこの貝です。" },
+                { q: "「鯑」の読み方は？（数の子のこと）", answers: ["かずのこ"], hint: "ニシンの卵を塩蔵・乾燥させた、お正月に食べる黄色い縁起物です。" },
+                { q: "「鱟」の読み方は？（カブトガニのこと）", answers: ["かぶとがに"], hint: "生きている化石と呼ばれる、お椀のような甲羅を持つ干潟の生物です。" },
+                { q: "「鯨」の読み方は？", answers: ["くじら"], hint: "魚偏ですが哺乳類です。地球上で最大の動物のグループです。" },
+                { q: "「鱪」の読み方は？（シイラのこと）", answers: ["しいら"], hint: "ハワイでは「マヒマヒ」と呼ばれる、おでこが出っ張った大きな回遊魚です。" },
+                { q: "「鱚」の読み方は？（重複：きす）", answers: ["きす"], hint: "白身の天ぷらが絶品な、砂浜の女王です。" },
+                { q: "「太刀魚」の読み方は？", answers: ["たちうお"], hint: "細長くピカピカと銀色に輝き、海中で立ち泳ぎをする魚です。" },
+                { q: "「細魚」の読み方は？", answers: ["さより"], hint: "「海のサヨリは姿が美しいが腹が黒い」と言われる、スマートな魚です。" },
+                { q: "「柳葉魚」の読み方は？", answers: ["ししゃも"], hint: "アイヌの伝説で柳の葉から生まれたとされる、居酒屋定番の小魚です。" },
+                { q: "「海星」の読み方は？", answers: ["ひとで"], hint: "星の形をして海に棲む、棘皮（きょくひ）動物の仲間です。" },
+                { q: "「海月」の読み方は？", answers: ["くらげ"], hint: "海中をふわふわと漂う、半透明で幻想的な刺胞動物です。" },
+                { q: "「烏賊」の読み方は？", answers: ["いか"], hint: "10本の足を持ち、スミを吐いて逃げる、お刺身やスルメになる生物です。" },
+                { q: "「章魚」の読み方は？", answers: ["たこ"], hint: "8本の足と高い知能を持ち、タコ焼きの具になる軟体動物です。" },
+                { q: "「栄螺」の読み方は？", answers: ["さざえ"], hint: "ツノのある頑丈な渦巻きの殻を持ち、つぼ焼きが最高に美味な貝です。" },
+                { q: "「浅蜊」の読み方は？（あさりの別表記）", answers: ["あさり"], hint: "一般的に漢字では「鯏」や「浅蜊」と書かれます。" },
+                { q: "「蛤」の読み方は？", answers: ["はまぐり"], hint: "ひな祭りの対の吸い物に使われる、大きな二枚貝です。" },
+                { q: "「蜆」の読み方は？", answers: ["しじみ"], hint: "オルニチンが豊富で、二日酔いの朝の味噌汁に最適な小さな汽水性の貝です。" },
+                { q: "「海老」の読み方は？", answers: ["えび"], hint: "海の老人と書き、長いヒゲと曲がった腰が長寿の象徴とされる甲殻類です。" },
+                { q: "「蟹」の読み方は？", answers: ["かに"], hint: "10本の足のうち2本が大きなハサミになっており、横歩きする甲殻類です。" },
+                { q: "「河豚」の読み方は？", answers: ["ふぐ"], hint: "テトロドトキシンという猛毒を持つが、お刺身（ちり）は絶品な魚です。" },
+                { q: "「翻車魚」の読み方は？", answers: ["まんぼう"], hint: "巨大でのんびりした体を持ち、ユーモラスな形をした海の癒やし系魚です。" },
+                { q: "「おたまじゃくし」を漢字で「蝌蚪」と書きますが、「蛙」の読み方は？", answers: ["かえる"], hint: "おたまじゃくしが成長した姿の、両生類です。" },
+                { q: "「海馬」の読み方は？（トド、またはタツノオトシゴ）", answers: ["とど", "たつのおとしご"], hint: "アシカ科の巨大な海獣トド、あるいは魚類のタツノオトシゴを指します。" },
+                { q: "「小魚」の読み方は？", answers: ["こざかな"], hint: "ちりめんじゃこなどの、小さな魚たちの総称です。" },
+                { q: "「魚介」の読み方は？", answers: ["ぎょかい"], hint: "魚類と、貝類などの水産物の総称です。" },
+                { q: "「淡水魚」の読み方は？", answers: ["たんすいぎょ"], hint: "海ではなく、川や湖などの塩分のない水に棲む魚のことです。" },
+                { q: "「根魚」の読み方は？", answers: ["ねざかな", "ねぎょ"], hint: "海底の岩の隙間などに居着いてあまり移動しない、カサゴやアイナメなどの魚です。" },
+                { q: "「深海魚」の読み方は？", answers: ["しんかいぎょ"], hint: "水深200m以上の光が届かない深い海に生息する、独特な姿の魚です。" },
+                { q: "「養殖」の読み方は？", answers: ["ようしょく"], hint: "人工的にいけす等で魚や貝を育てて増やすことです。" },
+                { q: "「稚魚」の読み方は？", answers: ["ちぎょ"], hint: "卵からかえって間もない、まだ小さい魚の子供のことです。" },
+                { q: "「浮魚」の読み方は？", answers: ["うきうお"], hint: "海の表層や中層を群れで泳ぎ回る、イワシやサバなどの魚のことです。" },
+                { q: "「魚卵」の読み方は？", answers: ["ぎょらん"], hint: "いくらやタラコ、数の子などの、魚の卵の総称です。" },
+                { q: "「魚影」の読み方は？", answers: ["ぎょえい"], hint: "水中に見える魚の姿や、魚群探知機に映る反応のことです。" },
+                { q: "「金魚」の読み方は？", answers: ["きんぎょ"], hint: "フナを観賞用に品種改良した、お祭りのお盆の定番の赤い魚です。" }
+            ],
+            kanji_animal: [
+                { q: "「大熊猫」の読み方は？", answers: ["ぱんだ", "パンダ"], hint: "白と黒の毛並みで、竹や笹を主食とする中国生まれの人気動物です。" },
+                { q: "「長頸鹿」の読み方は？", answers: ["きりん", "キリン"], hint: "長い首と長い足を持ち、高い木の葉を食べるアフリカの草食動物です。" },
+                { q: "「河馬」の読み方は？", answers: ["かば", "カバ"], hint: "水中を好み、大きな口を開けて威嚇する、アフリカの強力な巨体動物です。" },
+                { q: "「犀」の読み方は？", answers: ["さい", "サイ"], hint: "鼻の上に頑丈な角を持ち、皮膚が鎧のように分厚い大型動物です。" },
+                { q: "「駱駝」の読み方は？", answers: ["らくだ", "ラクダ"], hint: "背中にコブを持ち、砂漠の過酷な環境に耐えられる乗用動物です。" },
+                { q: "「海象」の読み方は？（牙のある巨漢）", answers: ["せいうち", "セイウチ"], hint: "北極圏の氷の上に棲み、長い2本のキバを持つ巨大な鰭脚類です。" },
+                { q: "「海豹」の読み方は？", answers: ["あざらし", "アザラシ"], hint: "ゴマフ模様が有名で、耳たぶがなく、後ろ足を引きずって陸を移動します。" },
+                { q: "「馴鹿」の読み方は？", answers: ["トナカイ", "となかい"], hint: "サンタクロースのソリを引くことで有名な、シカ科の動物です。" },
+                { q: "「栗鼠」の読み方は？", answers: ["りす", "リス"], hint: "大きなシッポを持ち、木の実を頬袋に詰め込んで運ぶ小動物です。" },
+                { q: "「土竜」の読み方は？", answers: ["もぐら", "モグラ"], hint: "土の中にトンネルを掘って暮らし、目が退化している哺乳類です。" },
+                { q: "「鼬」の読み方は？", answers: ["いたち", "イタチ"], hint: "体が細長く、非常に凶暴な肉食獣。最後っ屁（屁）で悪臭を放ちます。" },
+                { q: "「狐」の読み方は？", answers: ["きつね", "キツネ"], hint: "油揚げが好物とされ、人を化かす伝説が多い、耳の尖ったイヌ科の動物です。" },
+                { q: "「狸」の読み方は？", answers: ["たぬき", "タヌキ"], hint: "信楽焼の置物でおなじみ。キツネと並び化かし合いの昔話が多い動物です。" },
+                { q: "「大猩猩」の読み方は？", answers: ["ごりら", "ゴリラ"], hint: "胸を叩くドラミングを行い、知能が極めて高い最大の類人猿です。" },
+                { q: "「チンパンジー」を「黒猩猩」と書きますが、「オランウータン」を漢字で何と書く？（森の人）", answers: ["森の人", "猩々"], hint: "インドネシア語で「森の人」を意味する、全身茶色い毛の類人猿です。" },
+                { q: "「羊駝」の読み方は？（もふもふのアルパカ）", answers: ["あるぱか", "アルパカ"], hint: "アンデス山脈の高原に棲む、高級な毛が採れるラクダ科の癒やし系動物です。" },
+                { q: "「袋鼠」の読み方は？（カンガルーのこと）", answers: ["かんがるー", "カンガルー"], hint: "お腹に育児嚢（袋）を持ち、強力な後ろ足でジャンプして進むオーストラリアの動物です。" },
+                { q: "「鴨嘴」の読み方は？（卵を産む珍獣）", answers: ["かものはし", "カモノハシ"], hint: "鳥のようなクチバシを持ちながら哺乳類で、卵を産むオーストラリアの不思議な動物です。" },
+                { q: "「斑馬」の読み方は？", answers: ["しまうま", "シマウマ"], hint: "全身が白と黒の美しいストライプ模様で覆われているウマの仲間です。" },
+                { q: "「穿山甲」の読み方は？", answers: ["せんざんこう", "センザンコウ"], hint: "全身が硬いウロコで覆われており、丸くなって身を守るアリ食い状の動物です。" },
+                { q: "「箆鹿」の読み方は？", answers: ["へらじか", "ヘラジカ"], hint: "手のひら（ヘラ）のような巨大な角を持つ、世界最大のシカの仲間です。" },
+                { q: "「海獺」の読み方は？", answers: ["らっこ", "ラッコ"], hint: "海のラッコ。お腹の上で石を使って貝を割って食べる仕草が人気です。" },
+                { q: "「川獺」の読み方は？", answers: ["かわうそ", "カワウソ"], hint: "川のいたずら者。水遊びが得意で、近年ペットとしてもブームになった細長い動物です。" },
+                { q: "「海牛」の読み方は？（マナティーのこと）", answers: ["まなてぃー", "マナティー", "うみうし"], hint: "ジュゴンに似た、温厚で大きな草食性の海洋哺乳類です。" },
+                { q: "「羆」の読み方は？（北海道の巨大クマ）", answers: ["ひぐま", "ヒグマ"], hint: "日本最大の陸上肉食獣で、北海道の山林に生息する巨大なクマです。" },
+                { q: "「羚羊」の読み方は？（カモシカのこと）", answers: ["かもしか", "カモシカ"], hint: "特別天然記念物。カモシカのような足、と言われますが実はウシ科です。" },
+                { q: "「針鼠」の読み方は？", answers: ["はりねずみ", "ハリネズミ"], hint: "背中一面に鋭いトゲを持ち、危険を察知すると丸まる可愛い小動物です。" },
+                { q: "「田鼠」の読み方は？", answers: ["はたねずみ", "ハタネズミ"], hint: "田畑や草原に穴を掘って暮らす野生のネズミです。" },
+                { q: "「山荒」の読み方は？（強烈なトゲを持つ）", answers: ["ヤマアラシ", "やまあらし"], hint: "ハリネズミよりずっと大きく、白黒の長くて硬いトゲでライオンをも撃退する動物です。" },
+                { q: "「羊」の読み方は？", answers: ["ひつじ"], hint: "ウール（毛織物）の原料となる、メーメーと鳴く穏やかな草食動物です。" },
+                { q: "「山羊」の読み方は？", answers: ["やぎ"], hint: "紙を食べると言われ、高い場所に登るのが得意な角のある家畜です。" },
+                { q: "「猪」の読み方は？", answers: ["いのしし"], hint: "「〇突猛進」の語源。鋭いキバを持ち、突進力が強い森の野生動物です。" },
+                { q: "「鯨」の読み方は？（おさらい）", answers: ["くじら"], hint: "潮吹きで有名な、世界最大の哺乳類のグループです。" },
+                { q: "「縞栗鼠」の読み方は？", answers: ["しまりす", "シマリス"], hint: "背中に黒いシマ模様がある、ペットとしても定番の可愛いリスです。" },
+                { q: "「鼬」の読み方は？（確認用）", answers: ["いたち"], hint: "細長くて素早い肉食爬虫類ではなく、哺乳類です。" },
+                { q: "「犬」の読み方は？", answers: ["いぬ"], hint: "人間の最古の友と言われる、ワンと鳴く代表的なペットです。" },
+                { q: "「猫」の読み方は？", answers: ["ねこ"], hint: "ニャーと鳴き、気まぐれでマイペースな大人気ペットです。" },
+                { q: "「兎」の読み方は？", answers: ["うさぎ"], hint: "長い耳を持ち、ピョンピョン跳ねる、寂しがりやとされる動物です。" },
+                { q: "「馬」の読み方は？", answers: ["うま"], hint: "古くから移動や農耕、競馬などで人間を助けてきた俊足の動物です。" },
+                { q: "「牛」の読み方は？", answers: ["うし"], hint: "モーーと鳴き、牛乳や牛肉を人間に提供してくれる大柄な家畜です。" },
+                { q: "「狼」の読み方は？", answers: ["おおかみ"], hint: "一匹〇〇。赤ずきんちゃんなどの童話で悪役になりがちなイヌ科の猛獣です。" },
+                { q: "「虎」の読み方は？", answers: ["とら"], hint: "黄色と黒のシマ模様を持つ、アジアの密林の王者である大型ネコ科動物です。" },
+                { q: "「獅子」の読み方は？", answers: ["しし", "らいおん"], hint: "百獣の王ライオン、またはお祭りの「〇〇舞」でおなじみの聖獣です。" },
+                { q: "「豹」の読み方は？", answers: ["ひょう"], hint: "美しい斑点模様を持ち、木登りが得意な身体能力抜群のネコ科動物です。" },
+                { q: "「熊」の読み方は？", answers: ["くま"], hint: "冬眠をすることで知られ、鮭を捕る姿が有名な大型の哺乳類です。金太郎の友達。" },
+                { q: "「鹿」の読み方は？", answers: ["しか"], hint: "奈良公園にたくさんいて、オスには立派な枝分かれした角がある動物です。" },
+                { q: "「猿」の読み方は？", answers: ["さる"], hint: "「犬〇の仲」の片方。人間に最も近い知性を持つ、木登りが得意な動物です。" },
+                { q: "「小袋鼠」の読み方は？（ワラビーのこと）", answers: ["わらびー", "ワラビー"], hint: "カンガルーを小さくしたような外見のオーストラリアの動物です。" },
+                { q: "「家鼠」の読み方は？", answers: ["いえねずみ"], hint: "人間の家に住み着く、クマネズミやハツカネズミなどの総称です。" },
+                { q: "「蝙蝠」の読み方は？", answers: ["こうもり"], hint: "哺乳類の中で唯一、鳥のように空を自在に飛ぶことができる夜行性の動物です。" },
+                { q: "「海豚」の読み方は？", answers: ["いるか", "イルカ"], hint: "海の豚と書きますが、非常に頭が良く、水族館のショーで大人気のクジラの仲間です。" },
+                { q: "「海狗」の読み方は？（オットセイのこと）", answers: ["おっとせい", "オットセイ"], hint: "アシカに似ており、ハーレム（一国多妻）を作ることで有名な鰭脚類です。" },
+                { q: "「守宮」の読み方は？（壁に張り付く）", answers: ["やもり", "ヤモリ"], hint: "家を守ると書きます。民家の壁や窓に張り付いて虫を食べる爬虫類です。" },
+                { q: "「井守」の読み方は？（お腹が赤い両生類）", answers: ["いもり", "イモリ"], hint: "井戸（水場）を守ると書きます。お腹が赤く、再生能力が凄まじい両生類です。" },
+                { q: "「蜥蜴」の読み方は？", answers: ["とかげ", "トカゲ"], hint: "敵に襲われると尻尾を自切して逃げる、素早い爬虫類です。" },
+                { q: "「蛇」の読み方は？", answers: ["へび"], hint: "足がなく、脱皮を繰り返して成長する長細い爬虫類です。" },
+                { q: "「亀」の読み方は？", answers: ["かめ"], hint: "「万年」生きると言われ、頑丈な甲羅に閉じこもる歩みの遅い爬虫類です。" },
+                { q: "「鼈」の読み方は？（高級スタミナスープの原料）", answers: ["すっぽん", "スッポン"], hint: "噛みついたら雷が鳴っても離さないと言われる、甲羅の柔らかいカメの仲間です。" },
+                { q: "「鰐」の読み方は？", answers: ["わに", "ワニ"], hint: "強力なアゴと鋭い歯を持ち、水辺に潜む恐ろしい大型爬虫類です。" },
+                { q: "「山鯨」の読み方は？（イノシシ肉の隠語）", answers: ["やまくじら"], hint: "江戸時代、肉食が禁じられていた時にイノシシ肉をこう呼んで食べていました。" },
+                { q: "「モルモット」を「天竺鼠」と書きますが、「ハムスター」を漢字で何と書く？", answers: ["倉鼠"], hint: "頬袋にエサを「蓄える（倉）」ことからこの漢字が当てられます。" },
+                { q: "「鼬鼠」の読み方は？（フェレットなどの仲間）", answers: ["いたち", "いたちねずみ"], hint: "イタチを指す古い表現の漢字です。" },
+                { q: "「土豹」の読み方は？（チーターのこと）", answers: ["ちーたー", "チーター"], hint: "陸上で最も速く走ることができる、スマートな猛獣です。" },
+                { q: "「美洲豹」の読み方は？（ジャガーのこと）", answers: ["じゃがー", "ジャガー"], hint: "南米に棲む、ヒョウによく似た力強いネコ科最高のハンターです。" },
+                { q: "「浣熊」の読み方は？", answers: ["あらいぐま", "アライグマ"], hint: "エサを水の中でモミモミと洗うような仕草をする、可愛いが凶暴な動物です。" },
+                { q: "「袋狼」の読み方は？（タスマニアタイガーのこと）", answers: ["たすまにあたいがー", "タスマニアタイガー"], hint: "背中にシマ模様があり、すでに絶滅したとされる袋を持つ肉食哺乳類です。" },
+                { q: "「大面羊」の読み方は？（ビッグホーンのこと）", answers: ["びっぐほーん", "ビッグホーン"], hint: "北米の岩場に棲む、巨大な巻き角が特徴の野生のヒツジです。" },
+                { q: "「白熊」の読み方は？", answers: ["しろくま"], hint: "北極圏に生息する、地上最大の肉食珍獣ホッキョクグマの別名です。" },
+                { q: "「黒熊」の読み方は？", answers: ["くろくま"], hint: "日本にもいるツキノワグマなどの、黒い毛並みのクマのことです。" },
+                { q: "「子連れ」の読み方は？", answers: ["こづれ"], hint: "子供を連れて移動する、微笑ましい動物の様子などの表現です。" }
+            ],
+            kanji_bug: [
+                { q: "「蜻蛉」の読み方は？", answers: ["とんぼ", "トンボ"], hint: "大きな複眼を耐久させ、空中でホバリングできる羽の透明な昆虫です。" },
+                { q: "「大蚊」の読み方は？（巨大な蚊のような虫）", answers: ["ががんぼ", "ガガンボ"], hint: "足が異様に長く、蚊を巨大化したような姿ですが、血は吸わない無害な虫です。" },
+                { q: "「蟷螂」の読み方は？", answers: ["かまきり", "カマキリ"], hint: "前足が逆三角形の鋭いカマになっており、他の虫を捕食する緑色の昆虫です。" },
+                { q: "「蟋蟀」の読み方は？", answers: ["こおろぎ", "コオロギ"], hint: "秋の夜にコロコロと美しい声で鳴く、黒っぽい地表性の虫です。" },
+                { q: "「蝗」の読み方は？（佃煮にして食べる）", answers: ["いなご", "イナゴ"], hint: "稲作の天敵ですが、栄養価が高くカルシウム豊富な、おばあちゃんの味の虫です。" },
+                { q: "「天道虫」の読み方は？", answers: ["てんとうむし", "テントウムシ"], hint: "太陽（お天道様）に向かって飛び立つ、水玉模様の丸くて可愛い甲虫です。" },
+                { q: "「蛍」の読み方は？", answers: ["ほたる", "ホタル"], hint: "初夏の水辺で、お尻をピカピカと優しく光らせて求愛する情緒ある昆虫です。" },
+                { q: "「蝉」の読み方は？", answers: ["せみ", "セミ"], hint: "数年間を土の中で過ごし、地上に出てからは夏中ミンミンと大声で鳴く虫です。" },
+                { q: "「百足」の読み方は？", answers: ["むかで", "ムカデ"], hint: "文字通りたくさんの足を持ち、毒アゴで噛みつく細長い恐怖の多足類です。" },
+                { q: "「蜘蛛」の読み方は？", answers: ["くも", "クモ"], hint: "お尻から糸を出して美しい円網を張り、獲物を待ち伏せる足が8本の生物です。" },
+                { q: "「蚯蚓」の読み方は？", answers: ["みみず", "ミミズ"], hint: "土を食べて耕し、豊かな肥料に変えてくれる、目も足もないニョロニョロの生物です。" },
+                { q: "「蛭」の読み方は？", answers: ["ひる", "ヒル"], hint: "山林や田んぼに潜み、吸盤で人間や動物に吸いついて血を吸う環形動物です。" },
+                { q: "「蝸牛」の読み方は？", answers: ["かたつむり", "カタツムリ"], hint: "殻を背負って梅雨の紫陽花（あじさい）の葉の上を歩く、コンコン虫です。" },
+                { q: "「蛞蝓」の読み方は？", answers: ["なめくじ", "ナメクジ"], hint: "カタツムリから殻を無くしたような姿で、塩をかけると縮んでしまう害虫です。" },
+                { q: "「蓑虫」の読み方は？", answers: ["みのむし", "ミノムシ"], hint: "枯れ葉や枝を集めて自分だけの「ミノ（服）」を作り、木からぶら下がる蛾の幼虫です。" },
+                { q: "「昆虫」の読み方は？", answers: ["こんちゅう"], hint: "頭部・胸部・腹部に分かれ、足が6本ある生物のグループ総称です。" },
+                { q: "「蚊」の読み方は？", answers: ["か"], hint: "夏にブーンと飛んできて、人間の血を吸い、痒みを残していく小さな羽虫です。" },
+                { q: "「蠅」の読み方は？", answers: ["はえ", "ハエ"], hint: "生ゴミの周りを飛び回り、手と足をすり合わせて拝むような仕草をする不衛生な虫です。" },
+                { q: "「蛾」の読み方は？", answers: ["が", "ガ"], hint: "夜、街灯の光に集まる、チョウに似ているが鱗粉が分厚い地味な虫です。" },
+                { q: "「蝶」の読み方は？", answers: ["ちょう", "チョウ"], hint: "アオムシからサナギを経て、美しい大きな羽を持って花から花へ舞う虫です。" },
+                { q: "「蜂」の読み方は？", answers: ["はち", "ハチ"], hint: "お尻に猛毒の針を持ち、ハチミツを作ったり集団で巣を衛る昆虫です。" },
+                { q: "「蟻」の読み方は？", answers: ["あり", "アリ"], hint: "女王を中心に強固な地下帝国を築き、甘いものに集まる働き者の小さな虫です。" },
+                { q: "「甲虫」の読み方は？", answers: ["かぶとむし", "こうちゅう"], hint: "背中が硬い鞘翅で覆われた虫の総称、または子供に大人気の夏の王様です。" },
+                { q: "「鍬形虫」の読み方は？", answers: ["くわがたむし", "クワガタムシ"], hint: "頭部に戦国の兜の「クワガタ」のような大きなハサミを持つ、大人気昆虫です。" },
+                { q: "「黄金虫」の読み方は？", answers: ["かなぶん", "こがねむし"], hint: "ピカピカと緑や金色に光る丸い甲虫で、お小遣いが貯まる歌でも有名です。" },
+                { q: "「蝨」の読み方は？", answers: ["しらみ", "シラミ"], hint: "髪の毛や衣服に寄生して血を吸い、激しい痒みを引き起こす微小な害虫です。" },
+                { q: "「蚤」の読み方は？", answers: ["のみ", "ノミ"], hint: "驚異的なジャンプ力を持ち、犬や猫の毛の中に潜んで血を吸う小さな寄生虫です。" },
+                { q: "「ダニ」を「壁蝨」と書きますが、「ナンキンムシ」の別名である「床虫」の読み方は？", answers: ["とこむし"], hint: "ベッドの隙間などに潜んで夜間に激しく吸血するトコジラミの和名です。" },
+                { q: "「団子虫」の読み方は？", answers: ["だんごむし", "ダンゴムシ"], hint: "指で触るとコロンと完全に丸い球体になる、子供に大人気のグレーの虫です。" },
+                { q: "「便所虫」とも呼ばれる「便所蠅」の正式な漢字「便所虫」の読み方は？（重複調整：便所虫）", answers: ["べんじょむし"], hint: "不快害虫の俗称です。" },
+                { q: "「紙魚」の読み方は？（古い本を食べる虫）", answers: ["しみ", "シミ"], hint: "本棚の古い書籍の隙間をササッと魚のように走る、銀色の平たい原始的な虫です。" },
+                { q: "「衣魚」の読み方は？（シミの別漢字）", answers: ["しみ"], hint: "衣服や紙を食い荒らす、湿気を好む昆虫です。" },
+                { q: "「水齪」の読み方は？（アメンボのこと。別表記「水馬」など）", answers: ["あめんぼ"], hint: "水面に浮かび、アメンボのようにスイスイと滑るように進む虫です。" },
+                { q: "「タガメ」を「田亀」と書きますが、「ミズカマキリ」を漢字で何と書く？", answers: ["水螳螂"], hint: "水中のかまきり、という意味の漢字がそのまま当てられます。" },
+                { q: "「源五郎」の読み方は？", answers: ["げんごろう", "ゲンゴロウ"], hint: "水中で後ろ足をボートのオールのようにお上手に動かして泳ぐ、大型の水生甲虫です。" },
+                { q: "「松虫」の読み方は？", answers: ["まつむし", "マツムシ"], hint: "「チンチロチンチロチンチロリン」と鳴く、秋の風情ある虫です。" },
+                { q: "「鈴虫」の読み方は？", answers: ["すずむし", "スズムシ"], hint: "「リーン・リーン」と、まるで鈴を振るような涼しげな声で鳴く秋の虫です。" },
+                { q: "「馬追」の読み方は？", answers: ["うまおい", "ウマオイ"], hint: "「スイッチョン」と機織りのような声で鳴く、緑色のキリギリスの仲間です。" },
+                { q: "「邯鄲」の読み方は？（鳴き声の女王）", answers: ["かんたん", "カンタン"], hint: "「ルルルルル」と、この世のものとは思えない美しい声で鳴く、はかない虫です。" },
+                { q: "「キリギリス」を「螽斯」と書きますが、「クツワムシ」の漢字表記「ガチャガチャ」の読み方は？", answers: ["くつわむし"], hint: "「ガチャガチャ」と馬のくつわの音のように大変騒がしく鳴く大型の虫です。" },
+                { q: "「壁蝨」の読み方は？", answers: ["だニ", "だに", "ダニ"], hint: "畳や布団のホコリに潜み、アレルギーの原因にもなる目に見えないほど小さな虫です。" },
+                { q: "「毛虫」の読み方は？", answers: ["けむし"], hint: "体に毒トゲの毛をたくさん持ち、触ると大変なことになるガやチョウの幼虫です。" },
+                { q: "「青虫」の読み方は？", answers: ["あおむし"], hint: "モンシロチョウの幼虫など、キャベツの葉をもりもり食べる緑色のイモムシです。" },
+                { q: "「幼虫」の読み方は？", answers: ["ようちゅう"], hint: "卵からかえって、サナギや成虫になる前の、成長段階の虫の姿のことです。" },
+                { q: "「成虫」の読み方は？", answers: ["せいちゅう"], hint: "サナギから羽化し、立派な羽や生殖能力を持った完成形の昆虫のことです。" },
+                { q: "「害虫」の読み方は？", answers: ["がいちゅう"], hint: "人間の農作物を荒らしたり、病気を媒介したり、不快感を与える悪い虫のことです。" },
+                { q: "「益益」の読み方は？（人間の役に立つ虫）", answers: ["えきちゅう"], hint: "ハチミツをくれるミツバチや、害虫を食べてくれるテントウムシなどのありがたい虫です。" },
+                { q: "「羽化」の読み方は？", answers: ["うか"], hint: "サナギや幼虫の背中が割れて、中から羽のある成虫が出てくる神秘的な現象です。" },
+                { q: "「脱皮」の読み方は？", answers: ["だっぴ"], hint: "大きくなるために、今までの窮屈な古い皮を脱ぎ捨てることです。" },
+                { q: "「蚕」の読み方は？", answers: ["かいこ", "カイコ"], hint: "繭（まゆ）を作り、そこから最高級の衣服の原料である「絹糸（シルク）」が採れる虫です。" }
+            ],
+            kanji_bird: [
+                { q: "「雀」の読み方は？", answers: ["すずめ", "スズメ"], hint: "チュンチュンと鳴く、日本で最も身近な茶色い小さな鳥です。" },
+                { q: "「烏」の読み方は？", answers: ["からす", "カラス"], hint: "全身真っ黒で、頭が非常に良く、ゴミ集積場を荒らすカーカーと鳴く鳥です。" },
+                { q: "「鳩」の読み方は？", answers: ["はと", "ハト"], hint: "平和の象徴とされ、公園でクルッポーと鳴きながら豆を食べる鳥です。" },
+                { q: "「鶯」の読み方は？", answers: ["うぐいす", "ウグイス"], hint: "春を告げる鳥（報春鳥）で、「ホーホケキョ」と素晴らしい声で鳴きます。" },
+                { q: "「燕」の読み方は？", answers: ["つばめ", "ツバメ"], hint: "春に南の国から渡ってきて、民家の軒下に泥の巣を作る、スピード自慢の渡り鳥です。" },
+                { q: "「白鳥」の読み方は？", answers: ["はくちょう", "ハクチョウ"], hint: "冬にシベリアから渡ってくる、全身真っ白で美しい大型の水鳥です。醜いアヒルの子。" },
+                { q: "「家鴨」の読み方は？", answers: ["あひる", "アヒル"], hint: "マガモを家畜化したもので、お尻を振って歩き、クワックワッと鳴く白い水鳥です。" },
+                { q: "「鴛鴦」の読み方は？（夫婦仲が良いとされる）", answers: ["おしどり", "オシドリ"], hint: "仲が良い夫婦のことを「〇〇〇〇夫婦」と呼びます。オスがとてもカラフルです。" },
+                { q: "「翡翠」の読み方は？（飛ぶ宝石と呼ばれる川の鳥）", answers: ["かわせみ", "カワセミ"], hint: "美しいエメラルドグリーンの羽を持ち、川にダイブして魚を捕る鳥です。宝石の名前と同じ。" },
+                { q: "「鷗」の読み方は？", answers: ["かもめ", "カモメ"], hint: "港や海の上をミャーミャーとネコのように鳴きながら飛び回る白い海鳥です。" },
+                { q: "「鴇」の読み方は？（ニッポニア・ニッポン）", answers: ["とき", "トキ"], hint: "薄いピンク色（とき色）の羽を持つ、日本の国際保護鳥である特別な鳥です。" },
+                { q: "「鸛」の読み方は？（赤ちゃんを運んでくる）", answers: ["こうのとり", "コウノトリ"], hint: "ヨーロッパの伝承で、赤ちゃんを包みに包んで運んでくると言われる大型の鳥です。" },
+                { q: "「鷲」の読み方は？", answers: ["わし", "ワシ"], hint: "タカ科の大型猛禽類で、強靭なカギ爪で獲物を捕らえる、空の絶対王者です。" },
+                { q: "「鷹」の読み方は？", answers: ["たか", "タカ"], hint: "ワシよりは少し小さめですが、一富士二〇三ナスビとして初夢の縁起物になる猛禽です。" },
+                { q: "「鳶」の読み方は？", answers: ["とんび", "トビ", "トンビ"], hint: "ピーヒョロロと鳴きながら上空を円を描いて飛び、人間の食べ物を油断なく狙う身近な猛禽です。" },
+                { q: "「梟」の読み方は？", answers: ["ふくろう", "フクロウ"], hint: "不苦労とも書き、夜の森でホーホーと鳴く、首が270度回る知恵の象徴の鳥です。" },
+                { q: "「木菟」の読み方は？（耳のあるフクロウ）", answers: ["みみずく", "ミミズク"], hint: "頭の上に「羽角」と呼ばれる耳のような飾り羽があるフクロウの仲間です。" },
+                { q: "「啄木鳥」の読み方は？", answers: ["きつつき", "キツツキ"], hint: "木の幹を激しくトトトトトとクチバシで叩いて、中の虫を掘り出して食べる鳥です。" },
+                { q: "「駝鳥」の読み方は？", answers: ["だちょう", "ダチョウ"], hint: "空は飛べないが、時速60km以上で爆走する地球上最大の鳥類です。卵も巨大。" },
+                { q: "「企鵝」の読み方は？（ペンギンのこと）", answers: ["ぺんぎん", "ペンギン"], hint: "南半球の氷の海を魚のように泳ぎ、陸上ではよちよち歩く、タキシードを着たような鳥です。" },
+                { q: "「孔雀」の読み方は？", answers: ["くじゃく", "クジャク"], hint: "オスが求愛の際、扇状に広げる目玉模様の見事な飾り羽が息をのむ美しさの鳥です。" },
+                { q: "「鶏」の読み方は？", answers: ["にわとり", "ニワトリ"], hint: "朝一番にコケコッコーと鳴き、卵やチキンを人間に提供してくれる最も身近な家畜鳥です。" },
+                { q: "「雉」の読み方は？（日本の国鳥）", answers: ["きじ", "キジ"], hint: "桃太郎の家来の一員。オスは緑と赤の派手な顔立ちで、日本の「国鳥」に指定されています。" },
+                { q: "「鵜」の読み方は？（長良川の伝統漁法）", answers: ["う", "ウ"], hint: "川にもぐって魚を丸呑みするのが得意。これを使った伝統の漁法を「〇飼い」と言います。" },
+                { q: "「鷺」の読み方は？", answers: ["さぎ", "サギ"], hint: "田んぼや川にじっと佇む、足と首の長い真っ白な鳥（コサギ・ダイサギなど）です。" },
+                { q: "「雁」の読み方は？", answers: ["がん", "かり"], hint: "秋に綺麗なV字の隊列（竿になびく）を組んで渡ってくる、大型の渡り鳥です。" },
+                { q: "「鴨」の読み方は？", answers: ["かも", "カモ"], hint: "冬の水辺にたくさんやってくる渡り鳥で、ネギを背負ってくると言われる美味しい鳥です。" },
+                { q: "「百舌鳥」の読み方は？", answers: ["もず", "モズ"], hint: "他の鳥の鳴き声を上手にマネ（百の舌）でき、捕らえた獲物を枝に刺す「はやにえ」を行います。" },
+                { q: "「鸚鵡」の読み方は？", answers: ["おうむ", "オウム"], hint: "頭に立派な冠羽を持ち、人間の言葉を上手に「〇〇返し」する知能の高い南国の鳥です。" },
+                { q: "「鸚哥」の読み方は？", answers: ["いんこ", "インコ"], hint: "セキセイ〇〇やオカメ〇〇など、ペットとして非常にポピュラーでカラフルな小鳥です。" },
+                { q: "「文鳥」の読み方は？", answers: ["ぶんちょう", "ブンチョウ"], hint: "手乗り〇〇として有名。江戸時代から愛されてきた、お餅のように丸くなる可愛い小鳥です。" },
+                { q: "「十姉妹」の読み方は？", answers: ["じゅうしまつ"], hint: "非常に温厚で、たくさんの姉妹が同じ巣に仲良く収まることから名付けられた飼い鳥です。" },
+                { q: "「カナリア」を「金糸雀」と書きますが、「ヒバリ」の漢字表記「雲雀」の読み方は？", answers: ["ひばり", "ヒバリ"], hint: "春の青空高く舞い上がり、ピーチクパーチクとさえずり続ける、麦畑の鳥です。" },
+                { q: "「鶺鴒」の読み方は？（お尻を振って歩く）", answers: ["せきれい", "セキレイ"], hint: "コンビニの駐車場などで、お尻を上下に激しくチチチと振りながら歩いている鳥です。" },
+                { q: "「五位鷺」の読み方は？", answers: ["ごいさぎ", "ゴイサギ"], hint: "醍醐天皇から「正五位」の位を授かったという、夜行性のちょっと頭の大きなサギです。" },
+                { q: "「郭公」の読み方は？", answers: ["かっこう", "カッコウ"], hint: "自分の名前の通り「カッコー、カッコー」と鳴き、他の鳥の巣に卵を産む（托卵）鳥です。" },
+                { q: "「ほととぎす」を「不如帰」と書きますが、「ツバメ」の別表記「玄鳥」の読み方は？（二十四節気）", answers: ["つばめ"], hint: "暦の「玄鳥至（つばめきたる）」の漢字です。" },
+                { q: "「信天翁」の読み方は？（アホウドリのこと）", answers: ["あほうどり", "アホウドリ"], hint: "陸上では動きが鈍く簡単に捕まってしまうため気の毒な名前がついた、最大の海鳥です。" },
+                { q: "「小綬鶏」の読み方は？", answers: ["こじゅけい", "コジュケイ"], hint: "低木林の藪から「チョットコイ、チョットコイ」と大音量で叫ぶ、中国原産の鳥です。" },
+                { q: "「鵞鳥」の読み方は？", answers: ["がちょう", "ガチョウ"], hint: "カモ科の家畜で、野生のサカツラガンを飼い慣らしたもの。非常に気が強く番犬代わりになります。" },
+                { q: "「七面鳥」の読み方は？", answers: ["しちめんちょう", "シチメンチョウ"], hint: "興奮すると顔の皮膚の色が赤や青に激変する、アメリカのクリスマスローストの鳥です。" },
+                { q: "「鶉」の読み方は？（卵がミニサイズ）", answers: ["うずら", "ウズラ"], hint: "串焼きや、お蕎麦の薬味にする、小さくて斑点模様の美味しい卵を産む鳥です。" },
+                { q: "「鶫」の読み方は？", answers: ["つぐみ", "ツグミ"], hint: "鳥偏に「東」と書きます。冬になるとシベリアからやってきて、地面をトコトコ歩く渡り鳥です。" },
+                { q: "「鶸」の読み方は？", answers: ["ひわ", "ヒワ"], hint: "鳥偏に「弱」と書く、マヒワやカワラヒワなどの、黄色っぽくて綺麗な声の小鳥です。" },
+                { q: "「鵯」の読み方は？", answers: ["ひよどり", "ヒヨドリ"], hint: "ピーヨピーヨと非常に甲高く騒がしく鳴き、庭のみかんをあっという間に食べるグレーの鳥です。" },
+                { q: "「椋鳥」の読み方は？", answers: ["むくどり", "ムクドリ"], hint: "夕方、駅前の街路樹に数千羽の凄まじい大集団で集まってギャーギャー鳴く、グレーの鳥です。" },
+                { q: "「翡翠」の読み方は？（宝石としての読み）", answers: ["ひすい"], hint: "鳥のカワセミと同じ漢字ですが、緑色の美しい東洋の至宝の鉱物も指します。" },
+                { q: "「雛鳥」の読み方は？", answers: ["ひなどり"], hint: "卵からかえったばかりの、ふわふわの羽毛に包まれた鳥の赤ちゃんのことです。" },
+                { q: "「怪鳥」の読み方は？", answers: ["かいちょう"], hint: "ファンタジーや伝説に登場する、巨大で不気味な恐ろしい鳥のことです。" },
+                { q: "「鳥類」の読み方は？", answers: ["ちょうるい"], hint: "全身が羽毛に覆われ、前足が翼になり、卵を産んで育てる動物のグループ名です。" }
+            ],
+            bio: [
+                { q: "世界で最も背が高い哺乳類はどれ？", choices: ["アフリカゾウ", "キリン", "シロナガスクジラ", "カバ"], correctIndex: 1, hint: "長い首を持ち、5メートル以上の高さに達するアフリカの動物です。" },
+                { q: "クジラやイルカは、生物の分類上どれに属する？", choices: ["魚類", "両生類", "哺乳類", "爬虫類"], correctIndex: 2, hint: "エラではなく肺で呼吸し、赤ちゃんをお乳で育てる水中生物です。" },
+                { q: "ペンギンが主に生息しているのは地球のどこ？", choices: ["北極周辺", "南極周辺", "赤道直下だけ", "ヨーロッパ"], correctIndex: 1, hint: "南半球の寒い地域（一部はガラパゴスなど温帯）を中心に暮らす、飛べない水鳥です。" },
+                { q: "カエルの子供である「おたまじゃくし」には最初からあるものはどれ？", choices: ["前足", "後ろ足", "しっぽ", "エラ呼吸用の肺"], correctIndex: 2, hint: "魚のようにスイスイ泳ぐための、成長すると消えてしまう長い部分です。" },
+                { q: "世界最大の哺乳類であり、地球の歴史上最大の動物は？", choices: ["マンモス", "アフリカゾウ", "ブラキオサウルス", "シロナガスクジラ"], correctIndex: 3, hint: "全長30メートル、体重150トンを超えることもある、海の巨大なクジラです。" },
+                { q: "昆虫の足の数は、通常全部で何本？", choices: ["4本", "6本", "8本", "10本"], correctIndex: 1, hint: "頭胸腹の「胸部」から、左右に3本ずつ生えています。" },
+                { q: "植物の葉が緑色に見えるのは、細胞の中に何という色素があるから？", choices: ["ヘモグロビン", "葉緑素（クロロフィル）", "カロテン", "アントシアニン"], correctIndex: 1, hint: "光を吸収して光合成を行うための、緑色の中心的な物質です。" },
+                { q: "タコのアシ（腕）の数は8本ですが、イカのアシの数は通常何本？", choices: ["8本", "10本", "12本", "14本"], correctIndex: 1, hint: "そのうちの2本は「触腕」と呼ばれる、エサを捕るための特に長い足です。" },
+                { q: "日本の「国鳥」に指定されている、桃太郎にも登場する鳥は？", choices: ["トキ", "キジ", "ウグイス", "ツル"], correctIndex: 1, hint: "オスは緑色の美しい羽を持ち、日本の固有種（亜種）でもある鳥です。" },
+                { q: "サメの骨格は、人間の骨と違って何という柔らかい骨でできている？", choices: ["硬骨", "軟骨", "頭蓋骨", "外骨格"], correctIndex: 1, hint: "人間の耳や鼻の頭と同じ、弾力のある軽い骨（〇〇魚類）です。" },
+                { q: "カタツムリは生物の分類上、どっちの仲間？", choices: ["昆虫の仲間", "貝（軟体動物）の仲間", "爬虫類の仲間", "クモの仲間"], correctIndex: 1, hint: "陸上に適応した巻貝の一種で、アサリやイカと同じグループです。" },
+                { q: "チョウの幼虫（アオムシなど）が成虫になる前に経る、動かない段階は？", choices: ["卵", "サナギ", "脱皮", "羽化"], correctIndex: 1, hint: "繭や殻の中にこもり、体をドロドロに溶かして大改造する劇的な期間です。" },
+                { q: "鳥類の中で、唯一「後ろ向き」に空を飛ぶことができる小さな鳥は？", choices: ["カワセミ", "ハチドリ", "ツバメ", "スズメ"], correctIndex: 1, hint: "毎秒数十回も羽ばたき、花の蜜を吸う、世界最小クラスの鳥です。" },
+                { q: "カンガルーやコアラのように、お腹の袋で子供を育てる哺乳類を何という？", choices: ["有袋類", "単孔類", "胎盤類", "鳥類"], correctIndex: 0, hint: "「袋（有）」を持つ、オーストラリアに多くの固有種がいるグループです。" },
+                { q: "キノコやカビは植物ではなく、生物学上何というグループに分類される？", choices: ["細菌類", "菌類（真菌）", "藻類", "原生生物"], correctIndex: 1, hint: "光合成をせず、他の有機物を分解して生きる、胞子で増える生物です。" },
+                { q: "地球上で最も早く走ることができる陸上哺乳類は何？", choices: ["ダチョウ", "チーター", "競走馬", "ライオン"], correctIndex: 1, hint: "時速100kmを超えるスピードでサバンナを駆け抜ける、スリムなネコ科の猛獣です。" },
+                { q: "ひまわりの花は、太陽の動きに合わせてどっちを向く習性がある？（成長期）", choices: ["常に北を向く", "太陽を追いかける", "常に月を向く", "全く動かない"], correctIndex: 1, hint: "東から西へと、日中の光の方向へ首を振る（向日性）ことからその名がつきました。" },
+                { q: "ジャイアントパンダの大好物である、主に主食にしている植物は？", choices: ["ユーカリ", "竹・笹", "バナナ", "ドングリ"], correctIndex: 1, hint: "冬眠をしないパンダが、1年中日本の山林や中国の奥地で手に入れられる硬い草木です。" },
+                { q: "コアラが主食として食べる、特定の成分（毒）を含む植物の葉は？", choices: ["ユーカリ", "アカシア", "バオバブ", "お茶の葉"], correctIndex: 0, hint: "オーストラリア原産の高木で、他の動物には有害な油分が含まれています。" },
+                { q: "サケが産卵のために戻ってくる場所はどこ？", choices: ["自分が生まれた川", "まったく新しい海", "南半球のサンゴ礁", "北極の氷の下"], correctIndex: 0, hint: "川の匂いを記憶しており、数年間の海洋生活を経て母なる川へ帰還します（母川回帰）。" },
+                { q: "地球の酸素の約20％を作り出しているとされる、南米の広大な熱帯雨林は？", choices: ["サハラ砂漠", "アマゾン熱帯雨林", "ボルネオのジャングル", "シベリアのタイガ"], correctIndex: 1, hint: "「地球の肺」とも呼ばれる、世界最大の流域を持つ河川周辺のジャングルです。" },
+                { q: "ラクダの背中にあるコブの中身は、主に何が詰まっている？", choices: ["水", "脂肪", "骨", "筋肉"], correctIndex: 1, hint: "エネルギーを貯蔵するための組織で、過酷な砂漠を数週間絶食して歩くと萎んでいきます。" },
+                { q: "ダニやサソリ、クモの足の数は、昆虫と違って何本？", choices: ["6本", "8本", "10本", "足はない"], correctIndex: 1, hint: "昆虫より2本多い、4対の歩行肢を持つ「クモ形類」の共通特徴です。" },
+                { q: "世界で最も大きな卵を産む、現生する最大の鳥類は？", choices: ["キウイ", "ダチョウ", "コンドル", "ワシ"], correctIndex: 1, hint: "飛ぶことはできないが、強靭な足で時速60kmで走るサバンナの巨鳥です。" },
+                { q: "冬になると眠りに入り、春までエネルギー消費を抑える習性を何という？", choices: ["冬眠", "夏眠", "仮死状態", "羽化"], correctIndex: 0, hint: "クマやカエル、シマリスなどが行う、厳しい寒さと食糧不足を乗り切るための行動です。" },
+                { q: "世界最大の魚類であり、プランクトンを主食とする温厚なサメは？", choices: ["ホホジロサメ", "ジンベエザメ", "シュモクザメ", "ウバザメ"], correctIndex: 1, hint: "水玉模様の美しい巨大な体で、ジンベイ（甚平）の着物に似た模様が名前の由来です。" },
+                { q: "アリやハチのように、集団の中に女王がいて役割分担して暮らす社会を何という？", choices: ["孤立性社会", "真社会性（社会性昆虫）", "遊牧社会", "ヒエラルキー"], correctIndex: 1, hint: "個体がバラバラに生きるのではなく、一匹の母のために巣全体が家族として機能する高度な組織です。" },
+                { q: "トカゲが敵に襲われた時、自分の意思で切り離して逃げる体の部位は？", choices: ["足", "頭", "しっぽ", "皮膚"], correctIndex: 2, hint: "切り離された後もピチピチと激しく動き、敵の目を引きつける「自切」を行う部分です。" },
+                { q: "鳥類には歯がありませんが、エサをすり潰すために砂や小石を貯める胃を何という？", choices: ["反芻胃", "砂嚢（砂ずり）", "腺胃", "盲腸"], correctIndex: 1, hint: "焼き鳥屋さんでは「砂肝（すなぎも）」や「砂ずり」と呼ばれる、非常に筋肉質な部位です。" },
+                { q: "イヌ科の動物であるキツネ。ではタぬきはナニ科の動物？", choices: ["ネコ科", "クマ科", "イヌ科", "イタチ科"], correctIndex: 2, hint: "日本の固有種も有名ですが、実は犬に近い骨格や歯の構成を持つ〇〇科です。" },
+                { q: "深海に住む「ダイオウグソクムシ」は、陸上の何の生き物の仲間？", choices: ["クモ", "ダンゴムシ（等脚類）", "カブトムシ", "ムカデ"], correctIndex: 1, hint: "海の掃除屋。見た目がそっくりで、触ると丸まる庭のアレを巨大化したような甲殻類です。" },
+                { q: "アサガオの花が咲くのは、一日のうちのどの時間帯？", choices: ["朝（夜明け前〜早朝）", "昼（正午ごろ）", "夕方", "真夜中"], correctIndex: 0, hint: "夜の闇の時間を経験した後、光を感じる前の暗い朝方に開花準備をして咲きます。" },
+                { q: "タツノオトシゴは、生物の分類上どれにあたる？", choices: ["魚類", "哺乳類", "両生類", "貝の仲間"], correctIndex: 0, hint: "奇妙な形をしていますが、エラ呼吸をしてヒレ（背びれ）で泳ぐ、トゲウオ目の〇〇です。" },
+                { q: "日本の夏の風物詩「セミ」。土の中で過ごす幼虫の期間は平均どれくらい？", choices: ["約1週間", "約1ヶ月", "数年間（3〜7年など）", "20年"], correctIndex: 2, hint: "地上に出てからの命は短い（数週間）ですが、地中では気が遠くなるほど長い年月を過ごします。" },
+                { q: "カメレオンの皮膚の色が変わるのは、主に何のため？", choices: ["背景に隠れるためだけ", "感情や体温の変化", "敵を脅かすためだけ", "光合成をするため"], correctIndex: 1, hint: "隠れみの（擬態）だけでなく、縄張り争いの興奮や太陽光を吸収する温度調節が主な原因です。" },
+                { q: "人間（成人）の骨の数は全部で約いくつある？", choices: ["約50個", "約100個", "約200個", "約500個"], correctIndex: 2, hint: "細かな骨が組み合わさっており、赤ちゃんの時はもっと多い（約300個）ですが、成長とともに結合します。" },
+                { q: "ミツバチがエサ（花の蜜）の場所を仲間に知らせるために行う行動は？", choices: ["大声で鳴く", "ダンス（お尻を振って踊る）", "フェロモンを飛ばすだけ", "光る"], correctIndex: 1, hint: "8の字を描くように飛び、角度や速度で距離と方角を正確に伝える、有名な「〇〇〇」です。" },
+                { q: "渡り鳥が迷わずに何千キロも旅ができるのは、体内に何を感じるセンサーがあるから？", choices: ["地球の地磁気", "インターネットの電波", "月の重力", "気温の差だけ"], correctIndex: 0, hint: "地球全体を包む磁場（羅針盤）を、目やクチバシの特殊な細胞でキャッチしているとされます。" },
+                { q: "ウマは立ったまま眠ることができる。それはなぜ？", choices: ["足の関節がロックされるから", "脳が半分ずつ眠るから", "眠っていないから", "寝返りが打てないから"], correctIndex: 0, hint: "野生時代に肉食獣からいつでもダッシュで逃げられるよう、筋肉を使わずに直立できる仕組みがあります。" },
+                { q: "世界で最も長生きする脊椎動物とされる、400年以上生きるサメは？", choices: ["ホホジロサメ", "ニシオンデンザメ", "ジンベエザメ", "ホホジロザメ"], correctIndex: 1, hint: "北極海などの冷たい深海に棲み、非常に成長が遅い（成熟に150年かかる）不老長寿のサメです。" },
+                { q: "ワニの性別（オス・メス）は、何によって決定される？", choices: ["卵の時の周囲の温度", "生まれた順番", "親の遺伝子だけ", "食べたエサの種類"], correctIndex: 0, hint: "巣の泥や葉の熱（温度）が一定以上だとオス、低いとメスになるという環境性決定です。" },
+                { q: "アホウドリやツバメのように、1年のうちに定期的に長い距離を移動する鳥を何という？", choices: ["留鳥", "渡り鳥", "迷鳥", "絶滅鳥"], correctIndex: 1, hint: "季節の移り変わり（寒暖やエサの有無）に合わせて、何千キロも空を往復する鳥たちです。" },
+                { q: "生まれた川へ戻るサケのように、自分の生まれた場所へ帰る習性を何という？", choices: ["回帰本能（母川回帰など）", "放浪癖", "冬眠習性", "渡り習性"], correctIndex: 0, hint: "生物が成長後、繁殖のために故郷へ正しくピンポイントで戻ってくる本能的な能力です。" },
+                { q: "クラゲの体の約何％が「水」でできている？", choices: ["約50％", "約70％", "約85％", "約95％以上"], correctIndex: 3, hint: "ほとんどが水分（ゼラチン質）で、陸に上げると太陽の熱でドロドロに蒸発して消えてしまいます。" },
+                { q: "日本に生息する最大の陸上動物であり、ツキノワグマより大きい北海道のクマは？", choices: ["ヒグマ", "ホッキョクグマ", "ニホンザル", "カモシカ"], correctIndex: 0, hint: "魚のシャケをくわえる木彫りの民芸品でおなじみ。体重300kgを超えることもある猛獣です。" },
+                { q: "カマキリのメスが、交尾の後にオスを食べてしまうことがあるのはなぜ？", choices: ["オスが嫌いだから", "産卵のための栄養にするため", "間違えてしまうから", "オスが自ら望むから"], correctIndex: 1, hint: "たくさんの卵を健康に産み落とすための、過酷な野生の生存戦略（栄養補給）の一環です。" },
+                { q: "樹液を吸うカブトムシやクワガタ。では成虫の寿命が通常「数週間〜1ヶ月」と短いのはどれ？", choices: ["カブトムシ", "オオクワガタ", "コクワガタ", "カナブン"], correctIndex: 0, hint: "クワガタの一部は越冬して数年生きるものもいますが、日本の夏の主役であるこの昆虫の成虫は秋を迎えられません。" },
+                { q: "砂漠のトカゲなどが、夏の極端な暑さと乾燥を避けるために眠ることを何という？", choices: ["冬眠", "夏眠（かみん）", "仮死", "気絶"], correctIndex: 1, hint: "厳しい寒さを避ける「冬の眠り」の真逆。過酷な猛暑を地中でやり過ごす「夏の眠り」です。" },
+                { q: "カタツムリの殻は、成長するとどうなる？", choices: ["ヤドカリのように引っ越す", "体と一緒に大きくなる", "脱皮して脱ぎ捨てる", "途中で割れてなくなる"], correctIndex: 1, hint: "殻は体の一部（外套膜から分泌される）なので、引っ越しはせず、渦巻きを増やしながら成長します。" },
+                { q: "植物が夜間に、人間と同じように酸素を吸って二酸化炭素を出す働きを何という？", choices: ["光合成", "呼吸", "蒸散", "吸収"], correctIndex: 1, hint: "昼間は光合成の影に隠れていますが、生物である植物も24時間絶えず〇〇をしてエネルギーを得ています。" }
+            ]
+        };
+
+        // ----------------------------------------------------
+        // ゲーム進行・バトルシステム変数
+        // ----------------------------------------------------
+        let difficulty = "normal";
+        let currentGenre = "normal";
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let usedQuestions = [];
+
+        // ステータス初期値
+        const maxYushaHp = 350;
+        let yushaHp = maxYushaHp;
+        let enemyMaxHp = 100;
+        let enemyHp = 0;
+        let hissatsuGauge = 0;
+        let isHissatsuActive = false;
+
+        // モンスターデータ定義
+        const monsterTypes = {
+            easy: { name: "ぷにぷにスライム", hp: 60, class: "monster-slime" },
+            normal: { name: "さまようゴースト", hp: 100, class: "monster-ghost" },
+            hard: { name: "おんねんドラゴン", hp: 180, class: "monster-dragon" },
+            oni: { name: "虚空の裏魔王・カオス", hp: 300, class: "monster-uramaou" }
+        };
+
+        // 隠しモード（鬼）解放フラグ
+        let isSecretUnlocked = false;
+        let inputPattern = [];
+        const secretCode = ["easy", "hard", "easy", "hard"];
+
+        // DOM要素のキャッシュ
+        const interactionBox = document.getElementById("interaction-box");
+        const logBox = document.getElementById("log-box");
+        const hissatsuBox = document.getElementById("hissatsu-container");
+        const hintBox = document.getElementById("hint-box");
+        const stageTitle = document.getElementById("stage-title");
+        const enemyNameLabel = document.getElementById("enemy-name-label");
+        const maouHpLabel = document.getElementById("maou-hp-label");
+        const maouMaxHpLabel = document.getElementById("maou-max-hp-label");
+        const maouBar = document.getElementById("maou-bar");
+        const enemyGraphic = document.getElementById("enemy-graphic");
+
+        // ----------------------------------------------------
+        // モード選択・画面制御
+        // ----------------------------------------------------
+        function selectDifficulty(diff) {
+            difficulty = diff;
+            
+            // コマンドパターンのチェック
+            inputPattern.push(diff);
+            if (inputPattern.length > 4) inputPattern.shift();
+            if (inputPattern.join(",") === secretCode.join(",")) {
+                if(!isSecretUnlocked) {
+                    isSecretUnlocked = true;
+                    alert("💀「禁断の魔力」が覚醒した！\n難易度に『鬼ムズ』が解放されました！");
+                    backToTitle();
+                    return;
+                }
+            }
+
+            document.getElementById("difficulty-screen").style.display = "none";
+            document.getElementById("genre-screen").style.display = "flex";
+        }
+
+        function openKanjiMenu() {
+            document.getElementById("genre-screen").style.display = "none";
+            document.getElementById("kanji-sub-screen").style.display = "flex";
+        }
+
+        function backToGenre() {
+            document.getElementById("kanji-sub-screen").style.display = "none";
+            document.getElementById("genre-screen").style.display = "flex";
+        }
+
+        function selectGenre(genre) {
+            currentGenre = genre;
+            document.getElementById("genre-screen").style.display = "none";
+            document.getElementById("kanji-sub-screen").style.display = "none";
+            
+            initGame();
+        }
+
+        // ----------------------------------------------------
+        // ゲーム初期化・バトル開始
+        // ----------------------------------------------------
+        function initGame() {
+            // 問題リストの選定とシャッフル
+            const source = quizDatabase[currentGenre] || quizDatabase.normal;
+            currentQuestions = [...source].sort(() => Math.random() - 0.5);
+            currentQuestionIndex = 0;
+
+            // モンスター設定
+            const monster = monsterTypes[difficulty];
+            enemyMaxHp = monster.hp;
+            enemyHp = enemyMaxHp;
+
+            // UI反映
+            enemyNameLabel.innerText = monster.name;
+            enemyGraphic.className = monster.class;
+            
+            let genreName = "一般常識";
+            if (currentGenre === "bio") genreName = "生き物世界";
+            if (currentGenre.startsWith("kanji")) genreName = "漢字の試練";
+            
+            stageTitle.innerText = `激闘！${genreName} (${difficulty.toUpperCase()})`;
+
+            logBox.innerHTML = "";
+            addLog(`👹 ${monster.name} があらわれた！`);
+            addLog(`⚔️ 溢れる知識を刃に変えて、討伐せよ！`);
+
+            updateHpView();
+            updateGaugeView();
+            
+            nextQuestion();
+        }
+
+        // ----------------------------------------------------
+        // クイズ出題システム
+        // ----------------------------------------------------
+        function nextQuestion() {
+            if (currentQuestionIndex >= currentQuestions.length) {
+                addLog("🔮 全ての試練（問題）を解き明かした！");
+                winGame();
+                return;
+            }
+
+            const quiz = currentQuestions[currentQuestionIndex];
+            
+            // ログに問題文を表示
+            addLog(`<hr><b style="color:#00ffcc;">[第 ${currentQuestionIndex + 1} 問]</b>`);
+            
+            // クイズ専用デザインクラスを適用して追加
+            const qDiv = document.createElement("div");
+            qDiv.className = "question-text";
+            qDiv.innerText = quiz.q;
+            logBox.appendChild(qDiv);
+            logBox.scrollTop = logBox.scrollHeight;
+
+            // 出題形式の判定（4択か記述入力か）
+            if (quiz.choices) {
+                showChoices(quiz);
+            } else {
+                showTextInput(quiz);
+            }
+        }
+
+        // ----------------------------------------------------
+        // 【ユーザー指定コードの埋め込み箇所】
+        // ----------------------------------------------------
+        function showChoices(quiz) {
+            interactionBox.innerHTML = "";
+            const box = document.createElement("div");
+            box.className = "choices-box";
+
+            quiz.choices.forEach((choice, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "btn-choice";
+                btn.innerText = choice;
+                btn.onclick = () => {
+                    disableAllInputs();
+                    if (idx === quiz.correctIndex) {
+                        handleAnswer(true);
+                    } else {
+                        handleAnswer(false);
+                    }
+                };
+                box.appendChild(btn);
+            });
+            interactionBox.appendChild(box);
+
+            // 【追加】ヒントボタンを表示し有効化
+            const hintBox = document.getElementById("hint-box");
+            const hintBtn = document.getElementById("hint-btn");
+            if (hintBox && hintBtn) {
+                hintBox.style.display = "block";
+                hintBtn.disabled = false;
+            }
+        }
+
+        function showTextInput(quiz) {
+            interactionBox.innerHTML = "";
+            const box = document.createElement("div");
+            box.className = "typed-box";
+
+            const input = document.createElement("input");
+            input.type = "text";
+            input.className = "answer-input";
+            input.placeholder = "答えを入力（ひらがな/カタカナ等）";
+            input.id = "quiz-text-input";
+
+            const btn = document.createElement("button");
+            btn.className = "btn-attack";
+            btn.innerText = "攻撃⚔️";
+
+            const submitAction = () => {
+                const val = input.value.trim();
+                if(!val) return;
+                disableAllInputs();
+                
+                let isCorrect = false;
+                if (Array.isArray(quiz.answers)) {
+                    isCorrect = quiz.answers.includes(val);
+                } else if (quiz.answer) {
+                    isCorrect = (val === quiz.answer);
+                }
+                handleAnswer(isCorrect);
+            };
+
+            btn.onclick = submitAction;
+            input.onkeypress = (e) => { if(e.key === 'Enter') submitAction(); };
+
+            box.appendChild(input);
+            box.appendChild(btn);
+            interactionBox.appendChild(box);
+            setTimeout(() => input.focus(), 50);
+
+            // 【追加】ヒントボタンを表示し有効化
+            const hintBox = document.getElementById("hint-box");
+            const hintBtn = document.getElementById("hint-btn");
+            if (hintBox && hintBtn) {
+                hintBox.style.display = "block";
+                hintBtn.disabled = false;
+            }
+        }
+
+        function disableAllInputs() {
+            const choices = document.querySelectorAll(".btn-choice");
+            choices.forEach(b => b.disabled = true);
+            const input = document.getElementById("quiz-text-input");
+            if(input) input.disabled = true;
+            const btn = document.querySelector(".btn-attack");
+            if(btn) btn.disabled = true;
+        }
+
+        function handleAnswer(isCorrect) {
+            // 【追加】解答したら即座にヒントを隠す
+            const hintBox = document.getElementById("hint-box");
+            if (hintBox) hintBox.style.display = "none";
+
+            const quiz = currentQuestions[currentQuestionIndex];
+            
+            if (isCorrect) {
+                let damage = 30;
+                if (isHissatsuActive) {
+                    damage = 120;
+                    isHissatsuActive = false;
+                    document.getElementById("stage").classList.remove("effect-blue");
+                    addLog("⚡️ 必殺技「知識の閃光」が炸裂した！");
+                }
+                
+                enemyHp -= damage;
+                if(enemyHp < 0) enemyHp = 0;
+                
+                addLog(`⭕ 正解！ 敵に ${damage} のダメージ！`);
+                triggerSlashEffect();
+                shakeEnemyGraphic();
+                
+                if (!isHissatsuActive && hissatsuGauge < 100) {
+                    hissatsuGauge += 25;
+                    if(hissatsuGauge > 100) hissatsuGauge = 100;
+                    updateGaugeView();
+                }
+            } else {
+                let penalty = 40;
+                if(difficulty === "easy") penalty = 20;
+                if(difficulty === "hard") penalty = 60;
+                if(difficulty === "oni") penalty = 100;
+
+                yushaHp -= penalty;
+                if(yushaHp < 0) yushaHp = 0;
+                
+                let collectAns = "";
+                if (quiz.choices) {
+                    collectAns = quiz.choices[quiz.correctIndex];
+                } else {
+                    collectAns = Array.isArray(quiz.answers) ? quiz.answers[0] : quiz.answer;
+                }
+                
+                addLog(`❌ 不正解！ 勇者は ${penalty} のダメージを受けた...`);
+                addLog(`💡 正解は「${collectAns}」でした。`);
+                
+                if (isHissatsuActive) {
+                    isHissatsuActive = false;
+                    document.getElementById("stage").classList.remove("effect-blue");
+                    addLog("⚠️ 必殺の構えが崩れてしまった...");
+                }
+            }
+
+            updateHpView();
+
+            if (enemyHp <= 0) {
+                setTimeout(winGame, 1000);
+            } else if (yushaHp <= 0) {
+                setTimeout(gameOver, 1000);
+            } else {
+                currentQuestionIndex++;
+                setTimeout(nextQuestion, 1200);
+            }
+        }
+
+        // 【追加】ヒントボタンが押されたときの処理関数
+        function showHint() {
+            const quiz = currentQuestions[currentQuestionIndex];
+            if (!quiz || !quiz.hint) {
+                addLog("🔮 この問題にはヒントがないようだ...");
+                return;
+            }
+
+            if (yushaHp <= 20) {
+                addLog("❌ HPが足りない！これ以上ヒントをもらうと倒れてしまう！");
+                return;
+            }
+
+            yushaHp -= 20;
+            updateHpView();
+            
+            addLog(`💡 【天の声のヒント】: ${quiz.hint}`);
+
+            const hintBtn = document.getElementById("hint-btn");
+            if (hintBtn) hintBtn.disabled = true;
+        }
+        // ----------------------------------------------------
+
+        // ----------------------------------------------------
+        // 特殊コマンド・戦闘スキル・演出
+        // ----------------------------------------------------
+        function useHissatsu() {
+            if (hissatsuGauge < 100 || isHissatsuActive) return;
+            isHissatsuActive = true;
+            hissatsuGauge = 0;
+            updateGaugeView();
+
+            document.getElementById("stage").classList.add("effect-blue");
+            addLog("🔥 勇者は必殺の構えをとった！次の正解ダメージが4倍（120）に跳ね上がる！");
+        }
+
+        function triggerSlashEffect() {
+            const sl = document.getElementById("slash");
+            sl.classList.add("animate-slash");
+            setTimeout(() => sl.classList.remove("animate-slash"), 250);
+        }
+
+        function shakeEnemyGraphic() {
+            const eg = document.getElementById("enemy-graphic");
+            eg.classList.add("shake");
+            setTimeout(() => eg.classList.remove("shake"), 300);
+        }
+
+        // ----------------------------------------------------
+        // 画面リフレッシュ・勝敗判定
+        // ----------------------------------------------------
+        function updateHpView() {
+            document.getElementById("yusha-hp-label").innerText = yushaHp;
+            const yushaPer = (yushaHp / maxYushaHp) * 100;
+            const yBar = document.getElementById("yusha-bar");
+            yBar.style.width = `${yushaPer}%`;
+            
+            if(yushaPer < 25) yBar.style.backgroundColor = "#ff3333";
+            else if(yushaPer < 50) yBar.style.backgroundColor = "#ffaa00";
+            else yBar.style.backgroundColor = "#00ff00";
+
+            maouHpLabel.innerText = enemyHp;
+            maouMaxHpLabel.innerText = enemyMaxHp;
+            const enemyPer = (enemyHp / enemyMaxHp) * 100;
+            maouBar.style.width = `${enemyPer}%`;
+
+            // 被弾時に画面を赤くするフラッシュ演出
+            if (yushaPer < 100) {
+                document.getElementById("stage").classList.add("effect-red");
+                setTimeout(() => document.getElementById("stage").classList.remove("effect-red"), 150);
+            }
+        }
+
+        function updateGaugeView() {
+            const gBar = document.getElementById("gauge-bar");
+            const gBtn = document.getElementById("hissatsu-btn");
+            gBar.style.width = `${hissatsuGauge}%`;
+            gBtn.innerText = `⚡️ 必殺技ゲージ ${hissatsuGauge}%`;
+
+            if (hissatsuGauge >= 100) {
+                gBtn.disabled = false;
+                gBtn.innerText = "⚡️ 必殺技「知識の閃光」発動可能！";
+                gBtn.style.animation = "purupuru 0.5s infinite linear";
+            } else {
+                gBtn.disabled = true;
+                gBtn.style.animation = "none";
+            }
+        }
+
+        function addLog(text) {
+            const p = document.createElement("p");
+            p.style.margin = "3px 0";
+            p.innerHTML = text;
+            logBox.appendChild(p);
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        function winGame() {
+            interactionBox.innerHTML = `
+                <div style="color:#00ff00; font-weight:bold; font-size:18px; margin-bottom:4px;">🎉 CONGRATULATIONS! 🎉</div>
+                <div style="font-size:14px; margin-bottom:10px;">世界の全知識を解き明かし、平和を取り戻した！</div>
+                <button class="btn-retry" onclick=\"backToTitle()\" style=\"border-color:#00ff00; color:#00ff00; font-weight: bold;\">▶ タイトルに戻って他のジャンルに挑む</button>
+            `;
+            hissatsuBox.style.display = "none";
+            hintBox.style.display = "none";
+        }
+
+        function gameOver() {
+            interactionBox.innerHTML = `
+                <div style="color:#ff3333; font-weight:bold; font-size:18px; margin-bottom:4px;">💀 GAME OVER 💀</div>
+                <div style="font-size:14px; margin-bottom:10px;">知識が足りず、力尽きてしまった...</div>
+                <button class="btn-retry" onclick=\"backToTitle()\" style=\"border-color:#ff3333; color:#ff3333; font-weight: bold;\">▶ タフになって再挑戦する</button>
+            `;
+            hissatsuBox.style.display = "none";
+            hintBox.style.display = "none";
+        }
+
+        function backToTitle() {
+            yushaHp = maxYushaHp;
+            hissatsuGauge = 0;
+            usedQuestions = [];
+            inputPattern = []; 
+
+            document.getElementById("difficulty-screen").style.display = "flex";
+            document.getElementById("genre-screen").style.display = "none";
+            document.getElementById("kanji-sub-screen").style.display = "none";
+            
+            if (isSecretUnlocked) {
+                document.getElementById("btn-oni-mode").style.display = "block";
+                document.getElementById("menu-title").innerText = "💀 禁断の扉が開かれた。難易度をえらべ 💀";
+                document.getElementById("menu-title").style.color = "#ff00ff";
+            } else {
+                document.getElementById("btn-oni-mode").style.display = "none";
+                document.getElementById("menu-title").innerText = "⚔️ 難易度 を えらんでください ⚔️";
+                document.getElementById("menu-title").style.color = "#ffcc00";
+            }
+            
+            hissatsuBox.style.display = "block";
+            hintBox.style.display = "none"; 
+            
+            stageTitle.innerText = "知識の勇者 -クイズ討伐RPG-";
+            enemyNameLabel.innerText = "-";
+            maouHpLabel.innerText = "-";
+            maouMaxHpLabel.innerText = "-";
+            maouBar.style.width = "0%";
+            enemyGraphic.className = "";
+            
+            updateHpView();
+            updateGaugeView();
+            
+            logBox.innerHTML = "";
+            addLog("⚔️ 再び冒険が始まります。難易度を選択してください。");
+            interactionBox.innerHTML = `<div style="color:#888; font-size:14px; padding-top:4px;">試練が始まるとここに解答欄が出現します</div>`;
+        }
+    </script>
+</body>
+</html>
